@@ -586,7 +586,6 @@ button,.tile{touch-action:manipulation}
     <div class="bandtop"><button class="back" data-portal aria-label="Volver al inicio">←<span class="hidem"> Inicio</span></button><h1>Comunidades y provincias</h1></div>
     <p class="lbl">¿Qué practicamos?</p>
     <div class="lvls" id="sLevel"></div>
-    <div id="sCasW"><p class="lbl" style="margin-top:12px">Provincias de</p><div class="lvls" id="sCas"></div></div>
     <div class="lvlinfo" id="sInfo"></div>
   </div></div>
   <div class="wrap" style="padding-top:18px">
@@ -1436,8 +1435,8 @@ const SS={get:(k,d)=>RAW.get('apr_p'+pid+'_espana_'+k,d),set:(k,v)=>RAW.set('apr
 let sst={},scfg={level:'ca',cas:CA.map(c=>c.k)};
 function sLoad(){sst=SS.get('stats',{});scfg=Object.assign({level:'ca',cas:CA.map(c=>c.k)},SS.get('cfg',{}))}
 const sSaveCfg=()=>SS.set('cfg',scfg);
-const pList=()=>PV.filter(p=>scfg.cas.includes(p.ca));
-const allProv=()=>scfg.cas.length===CA.length;
+const pList=()=>PV;
+const allProv=()=>true;
 function sRec(key,good){const s=sst[key]||[0,0,0];s[good?0:1]++;s[2]=good?s[2]+1:0;sst[key]=s;SS.set('stats',sst)}
 function sPick(kind,L,excl=[]){L=L.filter(c=>!excl.includes(c.k));const w=c=>{const s=sst[kind+':'+c.k]||[0,0,0];return Math.max(.4,1+s[1]*2-s[0]*.3-(s[2]>=5?.6:0))};
  let r=Math.random()*L.reduce((a,c)=>a+w(c),0);for(const c of L){r-=w(c);if(r<=0)return c}return L[0]}
@@ -1472,19 +1471,17 @@ const SMODES=[
  {id:'mem',t:'Parejas',d:'Junta cada provincia con su comunidad.',bg:'#ffb19e'},
  {id:'prog',t:'Mi progreso',d:'Mira qué comunidades y provincias dominas.',bg:'#c9b6ff'}];
 const SICON={};
+function esIcon(sz=90){const ks=CA.filter(c=>!['CN','CE','ML'].includes(c.k));let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const c of ks){const b=ESG.ca[c.k].bb;x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3])}
+ const w=x1-x0,h=y1-y0,m=Math.max(w,h)*.1,S=Math.max(w,h)+2*m;
+ return `<svg viewBox="${x0-m-(S-w-2*m)/2} ${y0-m-(S-h-2*m)/2} ${S} ${S}" width="${sz}" height="${sz}" aria-hidden="true"><rect x="${x0-m-(S-w-2*m)/2}" y="${y0-m-(S-h-2*m)/2}" width="${S}" height="${S}" rx="${S*.22}" fill="#fff" opacity=".55"/>${ks.map(c=>`<path d="${ESG.cad[c.k]}" fill="${c.col}" stroke="#fff" stroke-width="${S/110}" stroke-linejoin="round"/>`).join('')}</svg>`}
 const sGame=m=>({where:scfg.level==='ca'?'s_donde':'s_dondep',place:scfg.level==='ca'?'s_coloca':'s_colocap',quiz:'s_quees',mem:'s_parejas2'})[m];
 function sHome(){show('es');sRenderHome()}
-function sRenderHome(){const ic=SICON.m||(SICON.m=esMap({labels:'none'}).replace('class="map dark geo zm"','class="map" width="90" height="90"'));
+function sRenderHome(){const ic=SICON.m||(SICON.m=esIcon());
  $('#sLevel').innerHTML=[['ca','Comunidades'],['prov','Provincias']].map(([v,t])=>`<button class="chip ${scfg.level===v?'on':''}" data-l="${v}">${t}</button>`).join('');
  $$('#sLevel [data-l]').forEach(b=>b.onclick=()=>{scfg.level=b.dataset.l;sSaveCfg();sRenderHome()});
- $('#sCasW').hidden=scfg.level!=='prov';
- $('#sCas').innerHTML=CA.filter(c=>!c.city).map(c=>`<button class="chip ${scfg.cas.includes(c.k)?'on':''}" data-k="${c.k}">${c.sh}</button>`).join('')+`<button class="chip ${scfg.cas.includes('CE')?'on':''}" data-k="CEML">Ceuta y Melilla</button><button class="chip" id="sAll">Todas</button><button class="chip" id="sNone">Ninguna</button>`;
- $$('#sCas [data-k]').forEach(b=>b.onclick=()=>{const ks=b.dataset.k==='CEML'?['CE','ML']:[b.dataset.k],on=scfg.cas.includes(ks[0]);scfg.cas=on?scfg.cas.filter(x=>!ks.includes(x)):[...scfg.cas,...ks];sSaveCfg();sRenderHome()});
- $('#sAll').onclick=()=>{scfg.cas=CA.map(c=>c.k);sSaveCfg();sRenderHome()};$('#sNone').onclick=()=>{scfg.cas=[];sSaveCfg();sRenderHome()};
- const n=pList().length,li=$('#sInfo');li.classList.toggle('warn',scfg.level==='prov'&&!n);li.textContent=scfg.level==='ca'?'Las 17 comunidades y las 2 ciudades autónomas.':n?`Entran ${n} provincias.`:'Elige al menos una comunidad.';
+ const n=pList().length,li=$('#sInfo');li.classList.remove('warn');li.textContent=scfg.level==='ca'?'Las 17 comunidades y las 2 ciudades autónomas.':`Las ${n} provincias.`;
  $('#sModes').innerHTML=SMODES.map(m=>`<button class="mode" data-m="${m.id}" style="background:${m.bg}">${m.id==='prog'?ICONS.progress:m.id==='mem'?ICONS.memory.replace('>12<','>?<'):ic}<div><h3>${m.t}</h3><p>${m.d}</p>${recLineG(sGame(m.id))}</div></button>`).join('');
- $$('#sModes [data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(scfg.level==='prov'&&!['explore','prog','quiz','mem'].includes(m)&&!pList().length){$('#sCas').classList.remove('nudge');void $('#sCas').offsetWidth;$('#sCas').classList.add('nudge');beep('ko');return}
-  ({explore:sxStart,where:swStart,place:spStart,quiz:sqStart,mem:smStart,prog:sgStart})[m]()})}
+ $$('#sModes [data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;  ({explore:sxStart,where:swStart,place:spStart,quiz:sqStart,mem:smStart,prog:sgStart})[m]()})}
 
 /* ---------- explorar ---------- */
 const SX={lv:'ca',sel:null};
@@ -1600,7 +1597,7 @@ const MODULES=[
  {id:'cuerpo',t:'Huesos y músculos',d:'El esqueleto, la pelvis y los músculos: explora, pon etiquetas y adivina.',bg:'#ff9cbd',open:bHome,prog:()=>`Dominado: ${bPctOf(bst)}% de huesos y músculos`,
   icon:boneIcon().replace('viewBox="0 0 90 90"','viewBox="0 0 90 90" width="110" height="110"')},
  {id:'espana',t:'Comunidades y provincias',d:'El mapa político de España: coloca las comunidades autónomas y sus provincias.',bg:'#ffadad',open:sHome,prog:()=>`Dominado: ${sPctOf(sst)}% de comunidades y provincias`,
-  icon:esMap({labels:'none'}).replace('class="map dark geo zm"','class="map" width="110" height="110"')},
+  icon:esIcon(110)},
  {id:'europa',t:'Países de Europa',d:'Países y capitales: explora el mapa, coloca países y adivina capitales.',bg:'#7fd6e3',open:euHome,prog:()=>`Dominado: ${euPctOf(eust)}% de países y capitales`,
   icon:tilesIcon(ZONES.map(z=>z.c)).replace('viewBox="0 0 90 90"','viewBox="0 0 90 90" width="110" height="110"')}];
 function portal(){show('portal');const p=cur();$('#hello').textContent=p?`¡Hola, ${p.name}!`:'¡Hola!';
