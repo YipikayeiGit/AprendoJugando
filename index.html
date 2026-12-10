@@ -278,6 +278,24 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-o
 .ewform input:disabled{opacity:.6}
 .ewbtns{display:flex;gap:10px;justify-content:center;margin-top:12px}
 .ewhint{font:800 24px/1.3 "Baloo 2",system-ui,sans-serif;letter-spacing:.06em;text-align:center;min-height:0;margin-top:10px;color:var(--blue);white-space:pre-wrap}
+.mlbody>.mlsteps{margin-top:14px}
+.zline{width:100%;max-width:600px;height:auto;display:block;margin:8px auto;color:var(--ink)}
+.zfig{margin-top:8px}
+.zneg{color:#e0457b}.zpos{color:#2563eb}
+.zcmp{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:clamp(34px,8vw,48px);margin-top:6px}
+.zcmp span{display:inline-block;min-width:1.2em;color:var(--pink)}
+.zcmp.sm{font-size:clamp(26px,6vw,36px)}
+.prompt em.zlong{font-size:.82em;white-space:normal}
+.prompt .probt{font-size:clamp(17px,4vw,20px);font-family:inherit}
+.kpg .sgn{background:var(--sun);color:#1b2147;box-shadow:0 5px 0 #c99400;font-size:22px}
+.zbig{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:clamp(30px,7vw,42px);color:var(--pink);margin:12px 0 4px}
+.zbig.sm{font-size:clamp(22px,5vw,30px);color:var(--blue);margin-top:0}
+.zop{margin:0}.zop button{min-width:48px;font-size:24px}
+.ztab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ztab span{background:var(--card);border-radius:12px;padding:8px;text-align:center;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:22px}
+.res .ztab span{background:var(--card)}
+.zsteps{font-family:"Baloo 2",system-ui,sans-serif;font-weight:700;font-size:21px;line-height:1.5}
+.zord{font-size:18px;line-height:1.7;margin:4px 0 10px}
 .mq{max-width:640px;margin:0 auto}
 .np{max-width:340px;margin:0 auto}
 .npchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:40px;margin-bottom:10px}
@@ -778,6 +796,53 @@ button,.tile{touch-action:manipulation}
   <div class="card"><div class="mast" id="mgList"></div><div class="mbtns" style="justify-content:flex-start"><button class="btn ghost" id="mReset">Borrar progreso de divisibilidad</button></div></div>
 </div></section>
 
+<!-- ENTEROS: MENÚ -->
+<section class="screen" id="s-ent">
+  <div class="band" style="background:#0f766e"><div class="in">
+    <div class="bandtop"><button class="back" data-portal aria-label="Volver al inicio">←<span class="hidem"> Inicio</span></button><h1>Números enteros</h1></div>
+    <p class="lbl">Nivel</p><div class="lvls" id="zLv"></div><div class="lvlinfo" id="zInfo"></div>
+  </div></div>
+  <div class="wrap" style="padding-top:18px"><h2 class="secttl">¿A qué jugamos?</h2><div class="modes" id="zModes"></div></div>
+</section>
+<section class="screen" id="s-zlearn"><div class="wrap">
+  <div class="bar"><button class="back" data-ent>← Enteros</button><h2>Aprende las reglas</h2></div>
+  <div class="card"><div class="seg" id="zlTabs"></div><div id="zlBody" class="mlbody"></div></div>
+</div></section>
+<section class="screen" id="s-zrecta"><div class="wrap">
+  <div class="bar"><button class="back" data-ent>← Enteros</button><h2>Recta y orden</h2><span class="sp"></span><span class="stat" id="zrCount"></span></div>
+  <div class="card qbox mq"><div class="prompt" id="zrQ"></div><div id="zrA"></div><div class="fb" id="zrFb" aria-live="polite"></div>
+    <div class="mbtns" style="margin-top:6px"><button class="btn ghost" id="zrHelp">Ayuda</button><button class="btn" id="zrNext" hidden>Siguiente →</button></div><div id="zrEx"></div></div>
+</div></section>
+<section class="screen" id="s-zsuma"><div class="wrap">
+  <div class="bar"><button class="back" data-ent>← Enteros</button><h2>Sumas y restas</h2><span class="sp"></span><span class="stat" id="zsCount"></span></div>
+  <div class="card qbox mq"><div class="prompt" id="zsQ"></div><div id="zsA"></div><div class="fb" id="zsFb" aria-live="polite"></div>
+    <div class="mbtns" style="margin-top:6px"><button class="btn ghost" id="zsHelp">Ayuda: ¿cómo se hace?</button><button class="btn" id="zsNext" hidden>Siguiente →</button></div><div id="zsEx"></div></div>
+</div></section>
+<section class="screen" id="s-zmul"><div class="wrap">
+  <div class="bar"><button class="back" data-ent>← Enteros</button><h2>Multiplica y divide</h2><span class="sp"></span><span class="stat" id="zmCount"></span></div>
+  <div class="card qbox mq"><div class="prompt" id="zmQ"></div><div id="zmA"></div><div class="fb" id="zmFb" aria-live="polite"></div>
+    <div class="mbtns" style="margin-top:6px"><button class="btn ghost" id="zmHelp">Ayuda: regla de los signos</button><button class="btn" id="zmNext" hidden>Siguiente →</button></div><div id="zmEx"></div></div>
+</div></section>
+<section class="screen" id="s-zcomb"><div class="wrap">
+  <div class="bar"><button class="back" data-ent>← Enteros</button><h2>Operaciones combinadas</h2><span class="sp"></span><span class="stat" id="zcCount"></span></div>
+  <div class="card qbox mq"><div class="prompt" id="zcQ"></div><div id="zcA"></div><div class="fb" id="zcFb" aria-live="polite"></div>
+    <div class="mbtns" style="margin-top:6px"><button class="btn ghost" id="zcHelp">Ayuda: paso a paso</button><button class="btn" id="zcNext" hidden>Siguiente →</button></div><div id="zcEx"></div></div>
+</div></section>
+<section class="screen" id="s-zprob"><div class="wrap">
+  <div class="bar"><button class="back" data-ent>← Enteros</button><h2>Problemas</h2><span class="sp"></span><span class="stat" id="zpCount"></span></div>
+  <div class="card qbox mq"><div class="prompt" id="zpQ"></div><div id="zpA"></div><div class="fb" id="zpFb" aria-live="polite"></div>
+    <div class="mbtns" style="margin-top:6px"><button class="btn ghost" id="zpHelp">Pista</button><button class="btn" id="zpNext" hidden>Siguiente →</button></div><div id="zpEx"></div></div>
+</div></section>
+<section class="screen" id="s-zclock"><div class="wrap">
+  <div class="bar"><button class="back" data-ent>← Enteros</button><h2>Contrarreloj</h2><span class="sp"></span><span class="stat">Puntos <span id="zkScore">0</span></span><span class="stat"><span id="zkSec">60</span> s</span></div>
+  <div class="tbar"><div id="zkBar" style="width:100%"></div></div>
+  <div class="card qbox mq" style="position:relative"><div class="prompt" id="zkQ"></div><div id="zkA"></div><div class="fb" id="zkFb"></div><div class="cd" id="zkCd"></div></div>
+</div></section>
+<section class="screen" id="s-zprog"><div class="wrap">
+  <div class="bar"><button class="back" data-ent>← Enteros</button><h2 id="zgTitle">Mi progreso</h2></div>
+  <div class="card"><div class="mast" id="zgList"></div><div class="mbtns" style="justify-content:flex-start"><button class="btn ghost" id="zReset">Borrar progreso de números enteros</button></div></div>
+</div></section>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card" id="modalC"></div></div>
 
 <script>
@@ -795,7 +860,7 @@ const COL=['#ff5a4e','#ffb400','#1fae66','#2b6bff','#a855f7','#ff4f8b','#00b8d9'
 const TIPS={1:'Cualquier número por 1 se queda igual.',2:'Por 2 es el doble: suma el número consigo mismo. 2 × 7 = 7 + 7.',3:'Por 3: el doble y una vez más. 3 × 6 = 12 + 6.',4:'Por 4: el doble del doble. 4 × 6 → 12 → 24.',5:'Por 5 siempre acaba en 0 o en 5. Es la mitad de por 10: 5 × 8 = 80 ÷ 2.',6:'Por 6: haz por 5 y suma el número otra vez. 6 × 7 = 35 + 7.',7:'Por 7: junta por 5 y por 2. 7 × 8 = 40 + 16.',8:'Por 8: doble, doble y doble. 8 × 3 → 6 → 12 → 24.',9:'Por 9: haz por 10 y quita el número. 9 × 7 = 70 − 7. ¡Sus cifras suman 9!',10:'Por 10: pon un cero detrás. 10 × 6 = 60.',11:'Por 11 (hasta el 9) repite la cifra: 11 × 4 = 44.',12:'Por 12: haz por 10 y suma el doble. 12 × 6 = 60 + 12.'};
 const DEF={tables:[2,5,10],max:10,qtype:'result',answer:'options',speed:'normal',count:10,sound:true,hints:true,shape:'apple'};
 let cfg={...DEF},stats={},stars=0,best={};
-function loadProfile(){cfg=Object.assign({...DEF},LS.get('cfg',{}));stats=LS.get('stats',{});stars=RAW.get('apr_p'+pid+'_stars',0);best=LS.get('best',{});if(RAW.get('apr_p'+pid+'_stars_tablas',null)===null)RAW.set('apr_p'+pid+'_stars_tablas',stars);euLoad();bLoad();sLoad();mLoad();drawWho()}
+function loadProfile(){cfg=Object.assign({...DEF},LS.get('cfg',{}));stats=LS.get('stats',{});stars=RAW.get('apr_p'+pid+'_stars',0);best=LS.get('best',{});if(RAW.get('apr_p'+pid+'_stars_tablas',null)===null)RAW.set('apr_p'+pid+'_stars_tablas',stars);euLoad();bLoad();sLoad();mLoad();zLoad();drawWho()}
 function drawWho(){const p=cur();$('#who').innerHTML=p?`${avatar(p)}<span class="nm">${esc(p.name)}</span>`:'';$('#starN').textContent=stars}
 let G=0, raf=0;
 const saveCfg=()=>{cfg.tables=cfg.tables.filter(n=>n<=cfg.max);LS.set('cfg',cfg)};
@@ -859,7 +924,7 @@ function answerUI(box,q,cb){kp=null;box.dataset.lock='';
  const d=box.querySelector('.kpd');kp={v:'',key(k){if(box.dataset.lock)return;if(k==='del')this.v=this.v.slice(0,-1);else if(k==='ok'){if(!this.v)return;box.dataset.lock='1';const v=+this.v,good=v===q.ans;d.classList.add(good?'good':'bad');kp=null;cb(v,good);return}else if(this.v.length<3)this.v+=k;d.innerHTML=this.v||'&nbsp;'}};
  const me=kp;box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>me.key(b.dataset.k))}
 document.addEventListener('keydown',e=>{if($('#modal').classList.contains('on')){if(e.key==='Enter'&&document.activeElement&&document.activeElement.tagName==='INPUT'){e.preventDefault();const b=$('#pfSave');b&&b.click()}return}
- if(kp){if(/^\d$/.test(e.key))kp.key(e.key);else if(e.key==='Backspace')kp.key('del');else if(e.key==='Enter'){e.preventDefault();kp.key('ok')}else if(kp.addable&&(e.key===','||e.key===' '||e.key==='+')){e.preventDefault();kp.key('add')}return}
+ if(kp){if(/^\d$/.test(e.key))kp.key(e.key);else if(e.key==='Backspace')kp.key('del');else if(e.key==='Enter'){e.preventDefault();kp.key('ok')}else if(kp.addable&&(e.key===','||e.key===' '||e.key==='+')){e.preventDefault();kp.key('add')}else if(kp.negable&&(e.key==='-'||e.key==='+')){e.preventDefault();kp.key('neg')}return}
  const n=+e.key;if(n>=1&&n<=4){const o=$$('.screen.on .opt')[n-1];if(o)o.click()}});
 
 /* ---------- navegación y modal ---------- */
@@ -1291,7 +1356,8 @@ const RANKMODS=[
  {id:'europa',n:'Países de Europa',pct:id=>euPctOf(RAW.get('apr_p'+id+'_europa_stats',{}))},
  {id:'cuerpo',n:'Huesos y músculos',pct:id=>bPctOf(RAW.get('apr_p'+id+'_cuerpo_stats',{}))},
  {id:'espana',n:'Comunidades',pct:id=>sPctOf(RAW.get('apr_p'+id+'_espana_stats',{}))},
- {id:'mates',n:'MCD y mcm',pct:id=>mPctOf(RAW.get('apr_p'+id+'_mates_stats',{}))}];
+ {id:'mates',n:'MCD y mcm',pct:id=>mPctOf(RAW.get('apr_p'+id+'_mates_stats',{}))},
+ {id:'enteros',n:'Enteros',pct:id=>zPctOf(RAW.get('apr_p'+id+'_enteros_stats',{}))}];
 let lbMod='tablas';
 function rankStart(){show('rank');rankRender()}
 function rankRender(){$('#lbTabs').innerHTML=RANKMODS.map(m=>`<button class="${m.id===lbMod?'on':''}" data-m="${m.id}">${m.n}</button>`).join('');
@@ -1746,15 +1812,15 @@ function genMCM(two){const lv=LV(),three=!two&&Math.random()<lv.three;for(let t=
 function genComposite(max,min=12){for(let t=0;t<300;t++){const n=ri(min,max);if(!isPrime(n)&&Object.values(factor(n)).reduce((a,b)=>a+b,0)>=3)return n}return 60}
 
 /* teclado numérico propio (sirve igual en móvil y ordenador) */
-function numpad(box,opt){const st={v:'',items:[],addable:!!opt.list};
- box.innerHTML=`<div class="np">${opt.list?'<div class="npchips"></div>':''}<div class="kpd npd">&nbsp;</div><div class="kpg">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button class="del" data-k="del">Borrar</button><button data-k="0">0</button>${opt.list?'<button class="add" data-k="add">Añadir</button>':'<button class="ok" data-k="ok">OK</button>'}</div>${opt.list?'<button class="btn npok" data-k="ok">Comprobar</button>':''}</div>`;
+function numpad(box,opt){const st={v:'',items:[],addable:!!opt.list,negable:!!opt.neg,neg:false};
+ box.innerHTML=`<div class="np">${opt.list?'<div class="npchips"></div>':''}<div class="kpd npd">&nbsp;</div><div class="kpg">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}${opt.neg?'<button class="sgn" data-k="neg" aria-label="Cambiar signo">+ / −</button><button data-k="0">0</button><button class="del" data-k="del">Borrar</button>':`<button class="del" data-k="del">Borrar</button><button data-k="0">0</button>`}${opt.neg?'':opt.list?'<button class="add" data-k="add">Añadir</button>':'<button class="ok" data-k="ok">OK</button>'}</div>${opt.list?'<button class="btn npok" data-k="ok">Comprobar</button>':opt.neg?'<button class="btn npok" data-k="ok">OK</button>':''}</div>`;
  const d=box.querySelector('.npd'),ch=box.querySelector('.npchips');
- const draw=()=>{d.innerHTML=st.v||'&nbsp;';if(ch){ch.innerHTML=st.items.length?st.items.map((x,i)=>`<button data-i="${i}" aria-label="Quitar ${x}">${x}<span aria-hidden="true">×</span></button>`).join(''):'<span class="muted">Escribe un número y pulsa Añadir</span>';ch.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(st.lock)return;st.items.splice(+b.dataset.i,1);draw()})}};
- st.key=k=>{if(st.lock)return;if(k==='del')st.v=st.v.slice(0,-1);
+ const draw=()=>{d.innerHTML=(st.neg?'−':'')+st.v||'&nbsp;';if(ch){ch.innerHTML=st.items.length?st.items.map((x,i)=>`<button data-i="${i}" aria-label="Quitar ${x}">${x}<span aria-hidden="true">×</span></button>`).join(''):'<span class="muted">Escribe un número y pulsa Añadir</span>';ch.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(st.lock)return;st.items.splice(+b.dataset.i,1);draw()})}};
+ st.key=k=>{if(st.lock)return;if(k==='neg'){if(opt.neg)st.neg=!st.neg}else if(k==='del'){if(st.v==='')st.neg=false;st.v=st.v.slice(0,-1)}
   else if(k==='add'){if(opt.list&&st.v!==''){const n=+st.v;if(!st.items.includes(n))st.items.push(n);st.v=''}}
-  else if(k==='ok'){if(opt.list){if(st.v!==''){const n=+st.v;if(!st.items.includes(n))st.items.push(n);st.v=''}if(!st.items.length)return;draw();st.lock=true;opt.onSubmit(st.items.slice())}else{if(st.v==='')return;st.lock=true;opt.onSubmit(+st.v)}return}
+  else if(k==='ok'){if(opt.list){if(st.v!==''){const n=+st.v;if(!st.items.includes(n))st.items.push(n);st.v=''}if(!st.items.length)return;draw();st.lock=true;opt.onSubmit(st.items.slice())}else{if(st.v==='')return;st.lock=true;opt.onSubmit(st.neg?-st.v:+st.v)}return}
   else if(/^\d$/.test(k)&&st.v.length<4)st.v=(st.v==='0'?'':st.v)+k;draw()};
- st.unlock=(keep)=>{st.lock=false;if(!keep){st.v='';if(!opt.keepItems)st.items=st.items}d.className='kpd npd';draw();kp=st};
+ st.unlock=(keep)=>{st.lock=false;if(!keep){st.v='';st.neg=false;if(!opt.keepItems)st.items=st.items}d.className='kpd npd';draw();kp=st};
  st.mark=cls=>{d.className='kpd npd '+cls};
  box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>st.key(b.dataset.k));draw();kp=st;return st}
 function yesNo(box,labels,cb){box.innerHTML=`<div class="opts">${labels.map((t,i)=>`<button class="opt yn" data-i="${i}">${t}</button>`).join('')}</div>`;let lock=false;
@@ -1818,13 +1884,13 @@ function qGame(G0){const S=Object.assign({t0:performance.now(),t:G,i:0,ok:0},G0)
  const fb=$('#'+pre+'Fb'),nx=$('#'+pre+'Next'),hb=$('#'+pre+'Help'),ex=$('#'+pre+'Ex');
  function next(){if(S.t!==G)return;if(S.i>=S.n)return S.end(S);const q=S.gen(S);S.q=q;S.tries=0;S.helped=false;
   $('#'+pre+'Count').textContent=`${S.i+1} de ${S.n}`;$('#'+pre+'Q').innerHTML=q.html;fb.textContent='';fb.className='fb';ex.innerHTML='';nx.hidden=true;if(hb)hb.hidden=!q.help;
-  const A=$('#'+pre+'A');if(q.kind==='yn')yesNo(A,q.labels,(i,b)=>answer(i,b));else S.np=numpad(A,{list:q.kind==='list',onSubmit:v=>answer(v)})}
+  const A=$('#'+pre+'A');if(q.kind==='yn')yesNo(A,q.labels,(i,b)=>answer(i,b));else S.np=numpad(A,{list:q.kind==='list',neg:q.kind==='int',onSubmit:v=>answer(v)})}
  function answer(v,btn){if(S.t!==G)return;const r=S.q.check(v);
-  if(r.ok){if(btn)btn.classList.add('good');if(S.tries===0&&!S.helped)mRec(S.q.skill,true);S.ok+=S.tries===0&&!S.helped?1:0;S.i++;beep('ok');fb.className='fb good';fb.innerHTML=r.msg||'¡Correcto!';if(S.np)S.np.mark('good');kp=null;
+  if(r.ok){if(btn)btn.classList.add('good');if(S.tries===0&&!S.helped)(S.rec||mRec)(S.q.skill,true);S.ok+=S.tries===0&&!S.helped?1:0;S.i++;beep('ok');fb.className='fb good';fb.innerHTML=r.msg||'¡Correcto!';if(S.np)S.np.mark('good');kp=null;
    if(r.show)ex.innerHTML=r.show;setTimeout(()=>{if(S.t===G&&S.q&&S.i>0)next()},r.show?2600:1300);S.q.done=true;return}
   S.tries++;beep('ko');if(btn)btn.classList.add('bad');
   if(S.q.kind!=='yn'&&S.tries<2){fb.className='fb bad';fb.innerHTML=(r.msg||'No es correcto.')+' ¡Prueba otra vez!';S.np.mark('bad');setTimeout(()=>{if(S.t===G)S.np.unlock()},600);return}
-  mRec(S.q.skill,false);S.i++;fb.className='fb bad';fb.innerHTML=r.final||r.msg;if(S.np)S.np.mark('bad');kp=null;if(S.q.kind==='yn')$$('#'+pre+'A .opt').forEach((o,i)=>{if(i===S.q.ans)o.classList.add('good')});
+  (S.rec||mRec)(S.q.skill,false);S.i++;fb.className='fb bad';fb.innerHTML=r.final||r.msg;if(S.np)S.np.mark('bad');kp=null;if(S.q.kind==='yn')$$('#'+pre+'A .opt').forEach((o,i)=>{if(i===S.q.ans)o.classList.add('good')});
   ex.innerHTML=S.q.help?S.q.help():'';nx.hidden=false;nx.focus()}
  nx.onclick=()=>next();if(hb)hb.onclick=()=>{if(!S.q||!S.q.help)return;S.helped=true;ex.innerHTML=S.q.help();hb.hidden=true};
  next();return S}
@@ -1910,6 +1976,176 @@ function mgStart(){show('mprog');const p=cur();$('#mgTitle').textContent=p?`Divi
   `<p class="muted" style="margin:10px 0 0">Cada parte se domina con 5 aciertos seguidos a la primera. Un fallo vuelve a empezar la cuenta.</p>`}
 $('#mReset').onclick=()=>modal('<h2>¿Borrar divisibilidad?</h2><p>Se borra el progreso y las estrellas de este módulo para este jugador.</p>',[{t:'Sí, borrar',f:()=>{mtst={};MTS.set('stats',mtst);stars-=modStars(pid,'mates');RAW.set('apr_p'+pid+'_stars_mates',0);RAW.set('apr_p'+pid+'_stars',stars);$('#starN').textContent=stars;mgStart()}},{t:'Cancelar',c:'ghost'}]);
 
+/* ================= MÓDULO: NÚMEROS ENTEROS ================= */
+const zf=n=>n<0?'−'+(-n):''+n,zp=n=>n<0?'(−'+(-n)+')':''+n;
+const ZLV={facil:{n:'Fácil',r:10,m:6,c:8,txt:'Números del −10 al 10'},medio:{n:'Medio',r:20,m:10,c:12,txt:'Números del −20 al 20 y operaciones de tres términos'},dificil:{n:'Difícil',r:50,m:12,c:20,txt:'Números del −50 al 50 y combinadas más largas'}};
+const ZS={get:(k,d)=>RAW.get('apr_p'+pid+'_enteros_'+k,d),set:(k,v)=>RAW.set('apr_p'+pid+'_enteros_'+k,v)};
+let zst={},zcfg={level:'facil'};
+function zLoad(){zst=ZS.get('stats',{});zcfg=Object.assign({level:'facil'},ZS.get('cfg',{}))}
+const ZSK=[{k:'ord',n:'Recta y orden'},{k:'abs',n:'Valor absoluto y opuesto'},{k:'sum',n:'Sumas y restas'},{k:'mul',n:'Multiplicar y dividir'},{k:'comb',n:'Operaciones combinadas'},{k:'pro',n:'Problemas'}];
+function zRec(k,good){const s=zst[k]||[0,0,0];s[good?0:1]++;s[2]=good?s[2]+1:0;zst[k]=s;ZS.set('stats',zst)}
+const zPctOf=S=>Math.round(ZSK.reduce((a,s)=>a+Math.min((S[s.k]||[0,0,0])[2],5)/5,0)/ZSK.length*100);
+const ZLVc=()=>ZLV[zcfg.level];
+const znz=m=>{let x;do{x=ri(-m,m)}while(x===0);return x};
+
+/* recta numérica en SVG: marca un punto, varios puntos o un salto (suma) */
+function zLine(min,max,o={}){const W=440,top=o.jump?84:o.mark!=null||o.pts?40:14,H=top+52,pad=26,X=v=>pad+(v-min)*(W-2*pad)/(max-min),y=top+10;
+ const ev=o.every||((max-min)>40?10:(max-min)>20?5:(max-min)>12?2:1);
+ let s=`<svg class="zline" viewBox="0 0 ${W} ${H}" role="img" aria-label="Recta numérica"><line x1="8" y1="${y}" x2="${W-8}" y2="${y}" stroke="currentColor" stroke-width="3"/><path d="M${W-6} ${y}l-12 -7v14zM6 ${y}l12 -7v14z" fill="currentColor"/>`;
+ for(let v=min;v<=max;v++){const big=v%ev===0,x=X(v).toFixed(1);if((max-min)>60&&!big)continue;s+=`<line x1="${x}" x2="${x}" y1="${y-(big?9:5)}" y2="${y+(big?9:5)}" stroke="currentColor" stroke-width="${v===0?4:2}"/>`;
+  if(big)s+=`<text x="${x}" y="${y+34}" text-anchor="middle" font-family="Baloo 2,system-ui" font-weight="800" font-size="${v===0?24:21}" fill="${v<0?'#e0457b':v>0?'#2563eb':'currentColor'}">${zf(v)}</text>`}
+ const dot=(v,c,lab)=>`<circle cx="${X(v)}" cy="${y}" r="9" fill="${c}" stroke="#fff" stroke-width="3"/>${lab!=null?`<text x="${X(v)}" y="${y-17}" text-anchor="middle" font-family="Baloo 2,system-ui" font-weight="800" font-size="20" fill="${c}">${lab}</text>`:''}`;
+ if(o.jump){const[a,b]=o.jump,xa=X(a),xb=X(b),h=Math.min(54,18+Math.abs(xb-xa)/3),d=b-a;
+  s+=`<path d="M${xa} ${y-8}Q${(xa+xb)/2} ${y-8-h*2} ${xb} ${y-8}" fill="none" stroke="#ff8a00" stroke-width="4" stroke-dasharray="${d?'0':'4 4'}"/><path d="M${xb} ${y-8}l${d>0?-12:12} -6l${d>0?3:-3} 11z" fill="#ff8a00"/>`+
+  `<text x="${(xa+xb)/2}" y="${y-h-16}" text-anchor="middle" font-family="Baloo 2,system-ui" font-weight="800" font-size="20" fill="#ff8a00">${d>=0?'+':'−'}${Math.abs(d)}</text>`+dot(a,'#2563eb')+dot(b,'#e0457b')}
+ if(o.pts)o.pts.forEach(([v,c,l])=>s+=dot(v,c,l));
+ if(o.mark!=null)s+=dot(o.mark,'#e0457b','?');
+ return s+'</svg>'}
+const zRange=(...v)=>{let a=Math.min(0,...v),b=Math.max(0,...v);a=Math.floor((a-1)/5)*5;b=Math.ceil((b+1)/5)*5;if(b-a<10){a-=Math.ceil((10-(b-a))/2);b=a+10}return[a,b]};
+
+/* explicaciones */
+function zSumSteps(t){/* t: lista de sumandos ya convertidos (restar = sumar el opuesto) */
+ let acc=t[0],out=[];for(let i=1;i<t.length;i++){const a=acc,b=t[i],r=a+b;
+  out.push(a===0||b===0?`${zf(a)} + ${zp(b)} = ${zf(r)}`:(a>0)===(b>0)?`${zf(a)} + ${zp(b)}: mismo signo → se suman ${Math.abs(a)} + ${Math.abs(b)} = ${Math.abs(r)} y se deja el signo <b>${a<0?'−':'+'}</b> → <b>${zf(r)}</b>`:
+   `${zf(a)} + ${zp(b)}: distinto signo → se restan ${Math.max(Math.abs(a),Math.abs(b))} − ${Math.min(Math.abs(a),Math.abs(b))} = ${Math.abs(r)}${r===0?'':` y se pone el signo del que tiene mayor valor absoluto (<b>${r<0?'−':'+'}</b>)`} → <b>${zf(r)}</b>`);acc=r}return out}
+function zSumHelp(q){const conv=q.terms.map((x,i)=>i===0?zf(x):`+ ${zp(x)}`).join(' ');let h=`<div class="expl">`;
+ if(q.ops.includes('−'))h+=`<p><b>Restar es sumar el opuesto:</b><br>${q.e} = ${conv}</p>`;
+ h+=zSumSteps(q.terms).map(x=>`<p>${x}</p>`).join('');
+ if(q.terms.length===2){const[a,b]=q.terms,[m,M]=zRange(a,a+b);if(M-m<=60)h+=`<p class="dl">En la recta: empiezas en ${zf(a)} y te mueves ${Math.abs(b)} hacia la ${b<0?'izquierda':'derecha'}.</p>`+zLine(m,M,{jump:[a,a+b]})}
+ return h+'</div>'}
+const zSignTable=`<div class="ztab"><span>+ · + = <b>+</b></span><span>− · − = <b>+</b></span><span>+ · − = <b>−</b></span><span>− · + = <b>−</b></span></div><p class="muted" style="margin:4px 0 0">Para dividir es igual: signos iguales dan <b>+</b>, distintos dan <b>−</b>.</p>`;
+function zMulHelp(q){const negs=q.f.filter(x=>x<0).length,abs=q.f.map(Math.abs);
+ return `<div class="expl"><p><b>1. El signo:</b> ${q.f.length>2?`hay ${negs} ${negs===1?'número negativo':'números negativos'} → ${negs%2?'impar → <b>−</b>':'par → <b>+</b>'}`:`${q.f[0]<0?'−':'+'} ${q.op} ${q.f[1]<0?'−':'+'} = <b>${q.r<0?'−':'+'}</b>`}</p>
+ <p><b>2. El número:</b> ${abs.join(` ${q.op} `)} = ${Math.abs(q.r)}</p><p>Resultado: <b>${zf(q.r)}</b></p>${zSignTable}</div>`}
+
+/* generadores */
+function zGenSum(two){const R=ZLVc().r,three=!two&&zcfg.level!=='facil'&&Math.random()<.35,n=three?3:2;
+ const v=[znz(R)],ops=[];for(let i=1;i<n;i++){v.push(znz(three?Math.min(R,20):R));ops.push(Math.random()<.5?'+':'−')}
+ const e=v.map((x,i)=>i===0?zf(x):` ${ops[i-1]} ${zp(x)}`).join(''),terms=v.map((x,i)=>i&&ops[i-1]==='−'?-x:x),r=terms.reduce((a,b)=>a+b,0);
+ return{e,terms,ops,r}}
+function zGenMul(two){const M=ZLVc().m,three=!two&&zcfg.level!=='facil'&&Math.random()<.3;
+ if(three){const f=[znz(5),znz(5),znz(4)];return{e:f.map((x,i)=>i?zp(x):zf(x)).join(' · '),f,op:'·',r:f.reduce((a,b)=>a*b,1)}}
+ const a=znz(M),b=znz(M);if(Math.random()<.45){const D=a*b;return{e:`${zf(D)} : ${zp(b)}`,f:[D,b],op:':',r:a}}
+ return{e:`${zf(a)} · ${zp(b)}`,f:[a,b],op:'·',r:a*b}}
+const ZT=[
+ n=>{const a=n(),b=n(6),c=n(6);return{e:`${zf(a)} + ${zp(b)} · ${zp(c)}`,s:[`${zf(a)} + ${zp(b*c)}`],r:a+b*c,w:'Primero la multiplicación, después la suma'}},
+ n=>{const a=n(),b=n(6),c=n(6);return{e:`${zf(a)} − ${zp(b)} · ${zp(c)}`,s:[`${zf(a)} − ${zp(b*c)}`],r:a-b*c,w:'Primero la multiplicación, después la resta'}},
+ n=>{const a=n(6),b=n(),c=n();return{e:`${zf(a)} · (${zf(b)} + ${zp(c)})`,s:[`${zf(a)} · ${zp(b+c)}`],r:a*(b+c),w:'Primero el paréntesis'}},
+ n=>{const a=n(),b=n(),c=n(6);return{e:`(${zf(a)} − ${zp(b)}) · ${zp(c)}`,s:[`${zp(a-b)} · ${zp(c)}`],r:(a-b)*c,w:'Primero el paréntesis'}},
+ n=>{const a=n(),b=n(),c=n();return{e:`${zf(a)} − (${zf(b)} − ${zp(c)})`,s:[`${zf(a)} − ${zp(b-c)}`],r:a-(b-c),w:'Primero el paréntesis. Ojo: un − delante del paréntesis cambia el signo de lo que sale'}},
+ n=>{const c=n(6),q=n(6),b=n(),A=q*c-b;return{e:`(${zf(A)} + ${zp(b)}) : ${zp(c)}`,s:[`${zp(q*c)} : ${zp(c)}`],r:q,w:'Primero el paréntesis, después la división'}},
+ n=>{const a=n(6),b=n(6),c=n(6),d=n(6);return{e:`${zf(a)} · ${zp(b)} − ${zp(c)} · ${zp(d)}`,s:[`${zf(a*b)} − ${zp(c*d)}`],r:a*b-c*d,w:'Primero las dos multiplicaciones, después la resta'}},
+ n=>{const a=n(),b=n(5),c=n(),d=n();return{e:`${zf(a)} − ${zp(b)} · (${zf(c)} + ${zp(d)})`,s:[`${zf(a)} − ${zp(b)} · ${zp(c+d)}`,`${zf(a)} − ${zp(b*(c+d))}`],r:a-b*(c+d),w:'Paréntesis, luego multiplicación y al final la resta'}},
+ n=>{const b=n(6),q=n(6),a=n(),c=n(6);return{e:`${zf(a)} + ${zf(q*b)} : ${zp(b)} · ${zp(c)}`,s:[`${zf(a)} + ${zp(q)} · ${zp(c)}`,`${zf(a)} + ${zp(q*c)}`],r:a+q*c,w:'Divisiones y multiplicaciones de izquierda a derecha, y después la suma'}}];
+function zGenComb(){const C=ZLVc().c,n=m=>{let x;do{x=znz(m||C)}while(m&&Math.abs(x)===1);return x},k=zcfg.level==='facil'?5:zcfg.level==='medio'?7:ZT.length;return ZT[ri(0,k-1)](n)}
+const zCombHelp=q=>`<div class="expl"><p>${q.w}:</p><p class="zsteps">${q.e}<br>= ${q.s.join('<br>= ')}<br>= <b>${zf(q.r)}</b></p><p class="muted">Orden: 1.º paréntesis · 2.º multiplicaciones y divisiones · 3.º sumas y restas.</p></div>`;
+const zWrong=(v,r)=>v===-r?'El número está bien, pero el <b>signo</b> no.':'No es correcto.';
+
+/* ---------- menú ---------- */
+const zIcon=(t1,t2)=>`<svg viewBox="0 0 90 90"><rect x="2" y="2" width="86" height="86" rx="20" fill="#fff" opacity=".6"/><text x="45" y="42" text-anchor="middle" font-family="Baloo 2,system-ui" font-weight="800" font-size="${t1.length>5?19:25}" fill="#1b2147">${t1}</text><text x="45" y="72" text-anchor="middle" font-family="Baloo 2,system-ui" font-weight="800" font-size="${t2.length>5?19:25}" fill="#e0457b">${t2}</text></svg>`;
+const ZMODES=[
+ {id:'learn',t:'Aprende las reglas',d:'La recta numérica, cómo sumar y restar, la regla de los signos y el orden de las operaciones.',bg:'#ffc12e',icon:zIcon('−3 +5','= 2')},
+ {id:'recta',t:'Recta y orden',d:'¿Qué número es?, mayor o menor, valor absoluto y opuesto.',bg:'#8fb4ff',icon:zIcon('−5 < 2','|−7|'),g:'z_recta'},
+ {id:'suma',t:'Sumas y restas',d:'Con números positivos y negativos.',bg:'#8fe0b5',icon:zIcon('−4 − (−6)','= ?'),g:'z_suma'},
+ {id:'mul',t:'Multiplica y divide',d:'Practica la regla de los signos.',bg:'#ff9cbd',icon:zIcon('(−3)·(−4)','= ?'),g:'z_mul'},
+ {id:'comb',t:'Operaciones combinadas',d:'Con paréntesis y prioridad de operaciones.',bg:'#d7b8ff',icon:zIcon('2·(−3+5)','= ?'),g:'z_comb'},
+ {id:'prob',t:'Problemas',d:'Temperaturas, ascensores, submarinos, deudas…',bg:'#ffb19e',icon:zIcon('−3 °C','+8 °C'),g:'z_prob'},
+ {id:'clock',t:'Contrarreloj',d:'Sumas, restas, multiplicaciones y divisiones lo más rápido que puedas.',bg:'#a0e7e5',icon:ICONS.clock,g:'z_reloj'},
+ {id:'prog',t:'Mi progreso',d:'Mira qué parte dominas.',bg:'#c9b6ff',icon:ICONS.progress}];
+function zHome(){show('ent');zRenderHome()}
+function zRenderHome(){$('#zLv').innerHTML=Object.entries(ZLV).map(([k,v])=>`<button class="chip ${zcfg.level===k?'on':''}" data-l="${k}">${v.n}</button>`).join('');
+ $$('#zLv [data-l]').forEach(b=>b.onclick=()=>{zcfg.level=b.dataset.l;ZS.set('cfg',zcfg);zRenderHome()});$('#zInfo').textContent=ZLVc().txt+'.';
+ $('#zModes').innerHTML=ZMODES.map(m=>`<button class="mode" data-m="${m.id}" style="background:${m.bg}">${m.icon}<div><h3>${m.t}</h3><p>${m.d}</p>${m.g?recLineG(m.g):''}</div></button>`).join('');
+ $$('#zModes [data-m]').forEach(b=>b.onclick=()=>({learn:zlStart,recta:zrStart,suma:zsStart,mul:zmStart,comb:zcStart,prob:zpStart,clock:zkStart,prog:zgStart})[b.dataset.m]())}
+const zEnd=(S,g,again,best)=>{const f=S.ok/S.n,st=f>=.9?3:f>=.7?2:f>=.4?1:0;endGame(f===1?best:'¡Fin!',`${S.ok} de ${S.n} a la primera`,st,again,gScore(g,S.ok,S.n,S.t0),zHome,'enteros')};
+
+/* ---------- aprende ---------- */
+const ZL={tab:'recta',n:-4,a:-3,b:5,op:'+',x:-3,y:4,ex:null};
+function zlStart(){show('zlearn');zlRender()}
+const zStep=(k,lab,min=-20,max=20)=>`<div class="stp"><button data-z="${k}" data-d="-1" aria-label="Menos">−</button><span>${zf(ZL[k])}</span><button data-z="${k}" data-d="1" aria-label="Más">+</button></div>`;
+function zlRender(){$('#zlTabs').innerHTML=[['recta','La recta'],['suma','Sumar y restar'],['mul','Multiplicar y dividir'],['orden','Orden']].map(([k,t])=>`<button class="${ZL.tab===k?'on':''}" data-t="${k}">${t}</button>`).join('');
+ $$('#zlTabs button').forEach(x=>x.onclick=()=>{ZL.tab=x.dataset.t;zlRender()});let h='';
+ if(ZL.tab==='recta'){const n=ZL.n,A=Math.abs(n);h=`<p class="lead">Los números <b class="zneg">negativos</b> están a la izquierda del 0 y los <b class="zpos">positivos</b> a la derecha. Sirven para temperaturas bajo cero, sótanos, deudas o profundidades bajo el mar.</p>
+  <div class="mlsteps">${zStep('n')}</div>${zLine(-10,10,{pts:n?[[n,'#e0457b',zf(n)],[-n,'#2563eb',zf(-n)]]:[[0,'#e0457b','0']]})}
+  <div class="res"><b>Valor absoluto</b>: la distancia al 0, sin signo → |${zf(n)}| = <b>${A}</b><br><b>Opuesto</b>: el que está a la misma distancia al otro lado → op(${zf(n)}) = <b>${zf(-n)}</b></div>
+  <p><b>¿Cuál es mayor?</b> El que está más a la <b>derecha</b> en la recta. Por eso −2 &gt; −5 (aunque 5 sea más grande que 2) y cualquier positivo es mayor que cualquier negativo.</p>`}
+ else if(ZL.tab==='suma'){const{a,b,op}=ZL,t=op==='+'?b:-b,r=a+t,q={e:`${zf(a)} ${op} ${zp(b)}`,terms:[a,t],ops:[op]};
+  h=`<div class="mlsteps">${zStep('a')}<div class="seg zop"><button class="${op==='+'?'on':''}" data-op="+">+</button><button class="${op==='−'?'on':''}" data-op="−">−</button></div>${zStep('b')}</div>
+  <div class="big zbig">${q.e} = ${zf(r)}</div>${zSumHelp(q)}
+  <div class="res">Reglas para sumar:<br>• <b>Mismo signo</b>: se suman y se deja el signo. (−3) + (−4) = −7<br>• <b>Distinto signo</b>: se restan y se pone el signo del que tiene mayor valor absoluto. (−7) + 4 = −3<br>• <b>Restar</b> es sumar el opuesto: 5 − (−2) = 5 + 2 = 7</div>`}
+ else if(ZL.tab==='mul'){const{x,y}=ZL,r=x*y;h=`<div class="mlsteps">${zStep('x',0,-12,12)}<span class="y">·</span>${zStep('y',0,-12,12)}</div>
+  <div class="big zbig">${zf(x)} · ${zp(y)} = ${zf(r)}</div>${y?`<div class="big zbig sm">${zf(r)} : ${zp(y)} = ${zf(x)}</div>`:''}
+  <p class="lead">Primero se mira el <b>signo</b> con la regla de los signos y luego se multiplica o divide como siempre.</p>${zSignTable}
+  <p class="muted">Con más de dos números: si hay un número <b>par</b> de negativos el resultado es positivo; si es <b>impar</b>, negativo.</p>`}
+ else{const q=ZL.ex||(ZL.ex=zGenComb());h=`<p class="lead">Cuando hay varias operaciones, se hacen en este orden:</p>
+  <ol class="zord"><li><b>Paréntesis</b></li><li><b>Multiplicaciones y divisiones</b>, de izquierda a derecha</li><li><b>Sumas y restas</b>, de izquierda a derecha</li></ol>
+  <p class="dl">Ejemplo:</p>${zCombHelp(q)}<button class="btn alt" id="zlEx" style="margin-top:12px">Otro ejemplo</button>`}
+ $('#zlBody').innerHTML=h;
+ $$('#zlBody [data-z]').forEach(b=>b.onclick=()=>{const k=b.dataset.z,lim=k==='x'||k==='y'?12:k==='n'?10:20;ZL[k]=Math.max(-lim,Math.min(lim,ZL[k]+ +b.dataset.d));zlRender()});
+ $$('#zlBody [data-op]').forEach(b=>b.onclick=()=>{ZL.op=b.dataset.op;zlRender()});
+ const ex=$('#zlEx');if(ex)ex.onclick=()=>{ZL.ex=zGenComb();zlRender()}}
+
+/* ---------- recta y orden ---------- */
+function zrStart(){show('zrecta');const R=ZLVc().r;
+ qGame({pre:'zr',n:10,rec:zRec,gen:()=>{const t=ri(0,4);
+  if(t===0){const L=Math.min(R,20),ev=L>10?5:5,m=znz(L);if(m%ev===0)return zrQ0(m+(m>0?-1:1),L,ev);return zrQ0(m,L,ev)}
+  if(t===1){let a=znz(R),b=Math.random()<.15?a:znz(R);if(Math.random()<.4)b=-Math.abs(b),a=-Math.abs(a);const ans=a<b?0:a===b?1:2,[m,M]=zRange(a,b);
+   return{kind:'yn',skill:'ord',labels:['&lt;','=','&gt;'],ans,html:`Elige el signo<div class="zcmp">${zf(a)} <span>?</span> ${zf(b)}</div>`,
+    check:i=>({ok:i===ans,msg:`¡Bien! ${zf(a)} ${['&lt;','=','&gt;'][ans]} ${zf(b)}`,final:`Era ${zf(a)} <b>${['&lt;','=','&gt;'][ans]}</b> ${zf(b)}: es mayor el que está más a la derecha.`}),help:()=>`<div class="expl">${zLine(m,M,{pts:[[a,'#2563eb',zf(a)],[b,'#e0457b',zf(b)]]})}</div>`}}
+  if(t===2){const a=znz(R);return{kind:'int',skill:'abs',html:`<em>|${zf(a)}|</em> = ?<small>Valor absoluto: la distancia al 0, siempre sin signo negativo</small>`,check:v=>v===Math.abs(a)?{ok:true,msg:`¡Correcto! |${zf(a)}| = ${Math.abs(a)}`}:{ok:false,msg:v<0?'El valor absoluto nunca es negativo.':'No es correcto.',final:`|${zf(a)}| = <b>${Math.abs(a)}</b>`},help:()=>`<div class="expl"><p>${zf(a)} está a ${Math.abs(a)} pasos del 0.</p></div>`}}
+  if(t===3){const a=znz(R);return{kind:'int',skill:'abs',html:`El <b>opuesto</b> de <em>${zf(a)}</em> es…<small>Usa la tecla + / − para el signo</small>`,check:v=>v===-a?{ok:true,msg:`¡Eso es! El opuesto de ${zf(a)} es ${zf(-a)}`}:{ok:false,msg:zWrong(v,-a),final:`El opuesto de ${zf(a)} es <b>${zf(-a)}</b>: misma distancia al 0, al otro lado.`},help:()=>`<div class="expl">${zLine(...zRange(a,-a),{pts:[[a,'#2563eb',zf(a)],[-a,'#e0457b','?']]})}</div>`}}
+  const big=Math.random()<.5,s=new Set();while(s.size<4)s.add(znz(R));const v=[...s],r=big?Math.max(...v):Math.min(...v),srt=[...v].sort((x,y)=>x-y);
+  return{kind:'int',skill:'ord',html:`Escribe el número <b>${big?'mayor':'menor'}</b><div class="zcmp sm">${v.map(zf).join(' &nbsp; ')}</div>`,check:x=>x===r?{ok:true,msg:`¡Bien! Ordenados: ${srt.map(zf).join(' &lt; ')}`}:{ok:false,msg:v.includes(x)?'Ese no es. Piensa en la recta: más a la derecha es mayor.':zWrong(x,r),final:`Ordenados: ${srt.map(zf).join(' &lt; ')}. El ${big?'mayor':'menor'} es <b>${zf(r)}</b>.`},help:()=>`<div class="expl">${zLine(...zRange(...v),{pts:v.map(x=>[x,'#2563eb',zf(x)])})}</div>`}},
+  end:S=>zEnd(S,'z_recta',zrStart,'¡Todas bien!')})}
+function zrQ0(m,L,ev){return{kind:'int',skill:'ord',html:`¿Qué número marca el punto?<div class="zfig">${zLine(-L,L,{mark:m,every:ev})}</div>`,
+ check:v=>v===m?{ok:true,msg:`¡Correcto! Es el ${zf(m)}`}:{ok:false,msg:zWrong(v,m)+' Cuenta las rayitas desde el número más cercano.',final:`Era el <b>${zf(m)}</b>.`},help:()=>`<div class="expl"><p>Cada rayita vale 1. Busca el número escrito más cercano y cuenta las rayitas.</p></div>`}}
+
+/* ---------- sumas y restas ---------- */
+function zsStart(){show('zsuma');qGame({pre:'zs',n:10,rec:zRec,gen:()=>{const q=zGenSum();return{kind:'int',skill:'sum',html:`<em>${q.e}</em> = ?`,
+ check:v=>v===q.r?{ok:true,msg:`¡Correcto! ${q.e} = ${zf(q.r)}`}:{ok:false,msg:zWrong(v,q.r),final:`${q.e} = <b>${zf(q.r)}</b>`},help:()=>zSumHelp(q)}},end:S=>zEnd(S,'z_suma',zsStart,'¡Todas a la primera!')})}
+
+/* ---------- multiplica y divide ---------- */
+function zmStart(){show('zmul');qGame({pre:'zm',n:10,rec:zRec,gen:()=>{const q=zGenMul();return{kind:'int',skill:'mul',html:`<em>${q.e}</em> = ?`,
+ check:v=>v===q.r?{ok:true,msg:`¡Correcto! ${q.e} = ${zf(q.r)}`}:{ok:false,msg:zWrong(v,q.r),final:`${q.e} = <b>${zf(q.r)}</b>`},help:()=>zMulHelp(q)}},end:S=>zEnd(S,'z_mul',zmStart,'¡Regla de los signos dominada!')})}
+
+/* ---------- combinadas ---------- */
+function zcStart(){show('zcomb');qGame({pre:'zc',n:8,rec:zRec,gen:()=>{const q=zGenComb();return{kind:'int',skill:'comb',html:`<em class="zlong">${q.e}</em> = ?<small>Paréntesis → multiplicaciones y divisiones → sumas y restas</small>`,
+ check:v=>v===q.r?{ok:true,msg:`¡Correcto! Resultado: ${zf(q.r)}`,show:zCombHelp(q)}:{ok:false,msg:zWrong(v,q.r)+(v===-q.r?'':' Revisa el orden de las operaciones.'),final:`El resultado es <b>${zf(q.r)}</b>`},help:()=>zCombHelp(q)}},end:S=>zEnd(S,'z_comb',zcStart,'¡Combinadas perfectas!')})}
+
+/* ---------- problemas ---------- */
+const ZPROBS=[
+ ()=>{const a=-ri(1,8),b=ri(5,15),r=a+b;return{t:`A las 7 de la mañana el termómetro marcaba <b>${zf(a)} °C</b>. Al mediodía la temperatura había subido <b>${b} grados</b>. ¿Qué temperatura hacía al mediodía?`,o:`${zf(a)} + ${b} = ${zf(r)}`,r,u:'°C'}},
+ ()=>{const a=ri(-3,6),b=ri(a+3,a+12),r=a-b;return{t:`Por la tarde el termómetro marcaba <b>${zf(a)} °C</b> y por la noche bajó <b>${b} grados</b>. ¿Qué temperatura marcaba por la noche?`,o:`${zf(a)} − ${b} = ${zf(r)}`,r,u:'°C'}},
+ ()=>{const mx=ri(3,20),mn=-ri(2,12),r=mx-mn;return{t:`En una ciudad la temperatura máxima fue de <b>${mx} °C</b> y la mínima de <b>${zf(mn)} °C</b>. ¿Cuántos grados de diferencia hubo?`,o:`${mx} − ${zp(mn)} = ${mx} + ${-mn} = ${r}`,r,u:'grados'}},
+ ()=>{const p=ri(-2,6),d=ri(Math.max(1,p+1),p+5),r=p-d;return{t:`Estás en la planta <b>${zf(p)}</b> de un edificio y bajas <b>${d}</b> plantas en el ascensor. Los sótanos son plantas negativas (−1, −2…). ¿En qué planta estás ahora?`,o:`${zf(p)} − ${d} = ${zf(r)}`,r,u:''}},
+ ()=>{const p=-ri(1,3),u=ri(2,8),r=p+u;return{t:`Aparcas en la planta <b>${zf(p)}</b> del parking y subes <b>${u}</b> plantas en el ascensor. ¿A qué planta llegas?`,o:`${zf(p)} + ${u} = ${zf(r)}`,r,u:''}},
+ ()=>{const s=ri(5,40),g=ri(s+5,s+40),r=s-g;return{t:`Tienes <b>${s} €</b> en la cuenta y pagas una compra de <b>${g} €</b>. ¿Qué saldo queda? (Si debes dinero, el saldo es negativo.)`,o:`${s} − ${g} = ${zf(r)}`,r,u:'€'}},
+ ()=>{const d=-ri(20,90),u=ri(5,15),r=d+u;return{t:`Un submarino está a <b>${zf(d)} m</b> (bajo el nivel del mar) y sube <b>${u} m</b>. ¿A qué altura está ahora?`,o:`${zf(d)} + ${u} = ${zf(r)}`,r,u:'m'}},
+ ()=>{const k=ri(2,6),h=ri(2,6),r=-k*h;return{t:`La temperatura baja <b>${k} grados</b> cada hora. ¿Cuántos grados ha cambiado después de <b>${h} horas</b>? (Si baja, el cambio es negativo.)`,o:`${h} · (−${k}) = ${zf(r)}`,r,u:'grados'}},
+ ()=>{const k=ri(2,5),m=ri(3,8),r=-k*m;return{t:`Una buceadora parte de la superficie (0 m) y desciende <b>${k} m</b> cada minuto. ¿A qué altura estará después de <b>${m} minutos</b>?`,o:`${m} · (−${k}) = ${zf(r)}`,r,u:'m'}},
+ ()=>{const p=ri(2,5),q=ri(5,20),r=-q;return{t:`<b>${p}</b> amigos tienen una deuda de <b>${p*q} €</b> y la reparten a partes iguales. ¿Qué número entero representa lo que le toca a cada uno?`,o:`(−${p*q}) : ${p} = ${zf(r)}`,r,u:'€'}},
+ ()=>{const up=ri(10,60),dn=-ri(5,30),r=up-dn;return{t:`Una gaviota vuela a <b>${up} m</b> sobre el nivel del mar y justo debajo nada un pez a <b>${zf(dn)} m</b>. ¿Cuántos metros los separan?`,o:`${up} − ${zp(dn)} = ${up} + ${-dn} = ${r}`,r,u:'m'}},
+ ()=>{const a=-ri(2,8),b=ri(3,9),c=ri(2,9),r=a+b-c;return{t:`El lunes el termómetro marcaba <b>${zf(a)} °C</b>. El martes subió <b>${b}</b> grados y el miércoles bajó <b>${c}</b>. ¿Qué temperatura marcaba el miércoles?`,o:`${zf(a)} + ${b} − ${c} = ${zf(r)}`,r,u:'°C'}},
+ ()=>{const s=ri(10,30),g=ri(3,8),w=ri(3,6),r=s-g*w;return{t:`Lucas tiene <b>${s} €</b> y gasta <b>${g} €</b> cada semana durante <b>${w}</b> semanas sin ingresar nada. ¿Cuánto dinero le queda? (Negativo si debe.)`,o:`${s} − ${g} · ${w} = ${s} − ${g*w} = ${zf(r)}`,r,u:'€'}},
+ ()=>{const p=ri(1,4),m=ri(2,5),r=p-2*m;return{t:`Un ascensor está en la planta <b>${p}</b>. Baja <b>${m}</b> plantas, sube <b>${m}</b> y vuelve a bajar <b>${2*m}</b>. ¿En qué planta termina?`,o:`${p} − ${m} + ${m} − ${2*m} = ${zf(r)}`,r,u:''}}];
+function zpStart(){show('zprob');qGame({pre:'zp',n:6,rec:zRec,gen:()=>{const P=ZPROBS[ri(0,ZPROBS.length-1)]();return{kind:'int',skill:'pro',html:`<p class="probt">${P.t}</p><small>Escribe solo el número${P.u?` (en ${P.u})`:''}. Usa + / − si es negativo.</small>`,
+ check:v=>v===P.r?{ok:true,msg:`¡Correcto! ${P.o}`}:{ok:false,msg:zWrong(v,P.r),final:`La operación es ${P.o}`},help:()=>`<div class="expl"><p>Piensa qué significa cada número: subir, ganar o estar sobre el nivel del mar es <b>positivo</b>; bajar, gastar, deber o estar bajo cero es <b>negativo</b>.</p></div>`}},end:S=>zEnd(S,'z_prob',zpStart,'¡Problemas resueltos!')})}
+
+/* ---------- contrarreloj ---------- */
+const ZK={};
+function zkStart(){show('zclock');Object.assign(ZK,{t:G,score:0,combo:0,ok:0,dur:60,run:false});$('#zkScore').textContent=0;$('#zkSec').textContent=60;$('#zkBar').style.width='100%';$('#zkQ').innerHTML='';$('#zkA').innerHTML='';$('#zkFb').textContent='';
+ countdown($('#zkCd'),()=>{ZK.t0=performance.now();ZK.end=ZK.t0+ZK.dur*1000;ZK.run=true;raf=requestAnimationFrame(zkTick);zkNext()})}
+function zkTick(now){if(ZK.t!==G||!ZK.run)return;const left=Math.max(0,(ZK.end-now)/1000);$('#zkSec').textContent=Math.ceil(left);$('#zkBar').style.width=(left/ZK.dur*100)+'%';if(left<=0){ZK.run=false;kp=null;$$('#zkA button').forEach(b=>b.disabled=true);const s=ZK.score,st=s>=20?3:s>=12?2:s>=5?1:0;return endGame('¡Tiempo!',`${s} puntos · ${ZK.ok} aciertos`,st,zkStart,gScore('z_reloj',s,0,ZK.t0),zHome,'enteros')}raf=requestAnimationFrame(zkTick)}
+function zkNext(){if(ZK.t!==G||!ZK.run)return;const isS=Math.random()<.55,q=isS?zGenSum(true):zGenMul(true);$('#zkQ').innerHTML=`<em>${q.e}</em> = ?`;
+ const np=numpad($('#zkA'),{neg:true,onSubmit:v=>{if(!ZK.run)return;const fb=$('#zkFb');if(v===q.r){ZK.combo++;ZK.ok++;ZK.score+=1+Math.min(2,Math.floor(ZK.combo/4));$('#zkScore').textContent=ZK.score;zRec(isS?'sum':'mul',true);beep('ok');fb.className='fb good';fb.textContent=ZK.combo>=4?`¡Racha de ${ZK.combo}!`:'¡Bien!';np.mark('good');setTimeout(zkNext,300)}
+  else{ZK.combo=0;zRec(isS?'sum':'mul',false);beep('ko');fb.className='fb bad';fb.innerHTML=`${q.e} = ${zf(q.r)}`;np.mark('bad');setTimeout(zkNext,1500)}}})}
+
+/* ---------- progreso ---------- */
+function zgStart(){show('zprog');const p=cur();$('#zgTitle').textContent=p?`Números enteros de ${p.name}: ${zPctOf(zst)}%`:'Mi progreso';
+ $('#zgList').innerHTML=ZSK.map(s=>{const x=zst[s.k]||[0,0,0],pc=Math.min(x[2],5)*20;return `<div class="mrow" style="grid-template-columns:11em minmax(0,1fr) 5.5em"><span>${s.n}</span><div class="mbar"><div style="width:${pc}%;background:${x[2]>=5?'var(--green)':x[2]===0&&x[1]?'var(--red)':'var(--sun)'}"></div></div><span style="text-align:right;font-size:14px">${x[2]>=5?'¡Dominado!':`${Math.min(x[2],5)}/5 seguidas`}</span></div>`}).join('')+
+  `<p class="muted" style="margin:10px 0 0">Cada parte se domina con 5 aciertos seguidos a la primera. Un fallo vuelve a empezar la cuenta.</p>`}
+$('#zReset').onclick=()=>modal('<h2>¿Borrar números enteros?</h2><p>Se borra el progreso y las estrellas de este módulo para este jugador.</p>',[{t:'Sí, borrar',f:()=>{zst={};ZS.set('stats',zst);stars-=modStars(pid,'enteros');RAW.set('apr_p'+pid+'_stars_enteros',0);RAW.set('apr_p'+pid+'_stars',stars);$('#starN').textContent=stars;zgStart()}},{t:'Cancelar',c:'ghost'}]);
+
 /* ---------- récords por minijuego (de todos los jugadores de este dispositivo) ---------- */
 /* kind: hits = aciertos de N (y menos tiempo) · pts = puntos · fails = menos fallos · moves = menos intentos */
 const GAMES={
@@ -1917,11 +2153,13 @@ const GAMES={
  c_donde:{n:'¿Dónde está?',mod:'cuerpo',kind:'hits'},c_etiquetas:{n:'Pon las etiquetas',mod:'cuerpo',kind:'fails'},c_quees:{n:'¿Qué es?',mod:'cuerpo',kind:'hits'},c_sort:{n:'¿Hueso o músculo?',mod:'cuerpo',kind:'pts',sp:1},c_parejas:{n:'Parejas',mod:'cuerpo',kind:'moves'},
  e_donde:{n:'¿Dónde está?',mod:'europa',kind:'hits'},
  m_divmul:{n:'Divisores y múltiplos',mod:'mates',kind:'hits',lv:1},m_fact:{n:'Factoriza',mod:'mates',kind:'hits',lv:1},m_calc:{n:'Calcula MCD y mcm',mod:'mates',kind:'hits',lv:1},m_prob:{n:'Problemas',mod:'mates',kind:'hits',lv:1},m_reloj:{n:'Contrarreloj',mod:'mates',kind:'pts',lv:1},
+ z_recta:{n:'Recta y orden',mod:'enteros',kind:'hits',lv:1},z_suma:{n:'Sumas y restas',mod:'enteros',kind:'hits',lv:1},z_mul:{n:'Multiplica y divide',mod:'enteros',kind:'hits',lv:1},z_comb:{n:'Operaciones combinadas',mod:'enteros',kind:'hits',lv:1},z_prob:{n:'Problemas',mod:'enteros',kind:'hits',lv:1},z_reloj:{n:'Contrarreloj',mod:'enteros',kind:'pts',lv:1},
  s_donde:{n:'¿Dónde está? (comunidades)',mod:'espana',kind:'hits'},s_dondep:{n:'¿Dónde está? (provincias)',mod:'espana',kind:'hits'},s_coloca:{n:'Coloca las comunidades',mod:'espana',kind:'fails'},s_colocap:{n:'Coloca las 52 provincias',mod:'espana',kind:'fails'},s_quees:{n:'¿De qué comunidad es?',mod:'espana',kind:'hits'},s_parejas2:{n:'Parejas provincia-comunidad',mod:'espana',kind:'moves'},e_coloca:{n:'Coloca los países',mod:'europa',kind:'fails'},e_capitales:{n:'Capitales',mod:'europa',kind:'hits'},e_escribe:{n:'Escríbelo',mod:'europa',kind:'hits'},e_parejas:{n:'Parejas',mod:'europa',kind:'moves'}};
 const MODE2G={tablas:{rocket:'t_cohete',balloons:'t_globos',clock:'t_reloj',memory:'t_parejas'},europa:{where:'e_donde',place:'e_coloca',cap:'e_capitales',write:'e_escribe',mem:'e_parejas'},cuerpo:{where:'c_donde',place:'c_etiquetas',quiz:'c_quees',sort:'c_sort',mem:'c_parejas'}};
 const SPN={tranquila:'tranquila',normal:'normal',rapida:'rápida'};
-const gKey=(g,sp=cfg.speed)=>GAMES[g].sp?g+'_'+sp:GAMES[g].lv?g+'_'+mcfg.level:g;
-const gTag=g=>GAMES[g].sp?` <small>(velocidad ${SPN[cfg.speed]})</small>`:GAMES[g].lv?` <small>(nivel ${MLV[mcfg.level].n.toLowerCase()})</small>`:'';
+const lvOf=g=>GAMES[g].mod==='enteros'?zcfg.level:mcfg.level,LVN={facil:'fácil',medio:'medio',dificil:'difícil'};
+const gKey=(g,sp=cfg.speed)=>GAMES[g].sp?g+'_'+sp:GAMES[g].lv?g+'_'+lvOf(g):g;
+const gTag=g=>GAMES[g].sp?` <small>(velocidad ${SPN[cfg.speed]})</small>`:GAMES[g].lv?` <small>(nivel ${LVN[lvOf(g)]})</small>`:'';
 const gGet=(id,key)=>RAW.get('apr_p'+id+'_gs_'+key,null);
 function gBetter(g,x,y){if(!y)return true;if(!x)return false;const k=GAMES[g].kind;
  if(k==='hits'){const a=x.a/x.n,b=y.a/y.n;return a!==b?a>b:x.t<y.t}if(k==='pts')return x.a>y.a;return x.a!==y.a?x.a<y.a:x.t<y.t}
@@ -1950,7 +2188,9 @@ const MODULES=[
  {id:'europa',t:'Países de Europa',d:'Países y capitales: explora el mapa, coloca países y adivina capitales.',bg:'#7fd6e3',open:euHome,prog:()=>`Dominado: ${euPctOf(eust)}% de países y capitales`,
   icon:tilesIcon(ZONES.map(z=>z.c)).replace('viewBox="0 0 90 90"','viewBox="0 0 90 90" width="110" height="110"')},
  {id:'mates',t:'Divisibilidad: MCD y mcm',d:'Divisores, múltiplos, factores primos, MCD, mcm y problemas. Escribiendo tú los resultados.',bg:'#d7b8ff',open:mHome,prog:()=>`Dominado: ${mPctOf(mtst)}%`,
-  icon:mIcon('MCD','mcm','#6a1b9a').replace('viewBox="0 0 90 90"','viewBox="0 0 90 90" width="110" height="110"')}];
+  icon:mIcon('MCD','mcm','#6a1b9a').replace('viewBox="0 0 90 90"','viewBox="0 0 90 90" width="110" height="110"')},
+ {id:'enteros',t:'Números enteros',d:'Positivos y negativos: recta, sumas y restas, regla de los signos, combinadas y problemas.',bg:'#7fe0cf',open:zHome,prog:()=>`Dominado: ${zPctOf(zst)}%`,
+  icon:zIcon('−3 + 5','= 2').replace('viewBox="0 0 90 90"','viewBox="0 0 90 90" width="110" height="110"')}];
 function portal(){show('portal');const p=cur();$('#hello').textContent=p?`¡Hola, ${p.name}!`:'¡Hola!';
  $('#mods').innerHTML=MODULES.map((m,i)=>`<button class="mod" data-i="${i}" style="background:${m.bg}">${m.icon}<div><h3>${m.t}</h3><p>${m.d}</p><div class="prog">${m.prog?esc(m.prog()):''}</div></div></button>`).join('')+
   `<div class="mod soon"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="44" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="10 9"/><path d="M55 36v38M36 55h38" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg><div><h3>Más módulos</h3><p>Aquí irán apareciendo nuevos temas para practicar.</p></div></div>`;
@@ -1983,6 +2223,7 @@ $$('[data-eu]').forEach(b=>b.onclick=euHome);
 $$('[data-body]').forEach(b=>b.onclick=bHome);
 $$('[data-es]').forEach(b=>b.onclick=sHome);
 $$('[data-mates]').forEach(b=>b.onclick=mHome);
+$$('[data-ent]').forEach(b=>b.onclick=zHome);
 $$('[data-portal]').forEach(b=>b.onclick=portal);
 if(pid){loadProfile();portal()}else{drawWho();portal();editProfile(null)}
 }
