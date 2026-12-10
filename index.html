@@ -297,6 +297,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-o
 .zsteps{font-family:"Baloo 2",system-ui,sans-serif;font-weight:700;font-size:21px;line-height:1.5}
 .zord{font-size:18px;line-height:1.7;margin:4px 0 10px}
 .mq{max-width:640px;margin:0 auto}
+.fzb{display:block;margin:4px auto 12px}.fzb[hidden]{display:none}
+.fzbox{background:var(--soft);border-radius:18px;padding:12px;margin-bottom:12px}
+.fzbox .kpg button:not(.ok),.fzbox .kpd{background:var(--card)}
+.fzbox .mstep{margin:0 0 6px;color:var(--ink)}
+.fzbox .ladders,.fzdone .ladders{justify-content:center;gap:4px 22px}
+.ladder.fzl{font-size:24px;opacity:.55}.ladder.fzl.act{opacity:1}
+.fzbox .fzx{display:block;margin:12px auto 0}
+.fzdone{margin:0 0 12px}.fzdone .ladder.fzl{opacity:1}.fzf{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:22px;text-align:center}
 .np{max-width:340px;margin:0 auto}
 .npchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:40px;margin-bottom:10px}
 .npchips button{min-height:38px;padding:4px 10px;border-radius:12px;background:var(--sun);color:#1b2147;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:20px;display:inline-flex;gap:6px;align-items:center}
@@ -772,14 +780,14 @@ button,.tile{touch-action:manipulation}
 <!-- MATES: CALCULA -->
 <section class="screen" id="s-mcalc"><div class="wrap">
   <div class="bar"><button class="back" data-mates>← Divisibilidad</button><h2>Calcula MCD y mcm</h2><span class="sp"></span><span class="stat" id="mcCount"></span></div>
-  <div class="card qbox mq"><div class="prompt" id="mcQ"></div><div id="mcA"></div><div class="fb" id="mcFb" aria-live="polite"></div>
+  <div class="card qbox mq"><div class="prompt" id="mcQ"></div><button class="btn alt fzb" id="mcFz">Factorizar los números</button><div id="mcF"></div><div id="mcA"></div><div class="fb" id="mcFb" aria-live="polite"></div>
     <div class="mbtns" style="margin-top:6px"><button class="btn ghost" id="mcHelp">Ayuda: ¿cómo se hace?</button><button class="btn" id="mcNext" hidden>Siguiente →</button></div><div id="mcEx"></div></div>
 </div></section>
 
 <!-- MATES: PROBLEMAS -->
 <section class="screen" id="s-mprob"><div class="wrap">
   <div class="bar"><button class="back" data-mates>← Divisibilidad</button><h2>Problemas</h2><span class="sp"></span><span class="stat" id="mpCount"></span></div>
-  <div class="card qbox mq"><p class="probt" id="mpQ"></p><p class="mstep" id="mpStep"></p><div id="mpA"></div><div class="fb" id="mpFb" aria-live="polite"></div>
+  <div class="card qbox mq"><p class="probt" id="mpQ"></p><p class="mstep" id="mpStep"></p><button class="btn alt fzb" id="mpFz" hidden>Factorizar los números</button><div id="mpF"></div><div id="mpA"></div><div class="fb" id="mpFb" aria-live="polite"></div>
     <div class="mbtns" style="margin-top:6px"><button class="btn" id="mpNext" hidden>Siguiente →</button></div><div id="mpEx"></div></div>
 </div></section>
 
@@ -1927,12 +1935,32 @@ function mfAns(v){const fb=$('#mfFb');
  MF.err++;beep('ko');fb.className='fb bad';fb.textContent=`No: ${MF.cur} : ${MF.p} no es ${v}. ¡Prueba otra vez!`;setTimeout(()=>{if(MF.t===G)mfDraw()},500)}
 $('#mfNext').onclick=()=>mfNew();
 
+/* factorizar dentro de una pregunta de MCD/mcm (borrador para llegar al resultado) */
+function mFactorize(F,A,ns,isG,np,btn,onEnd){const st=ns.map(n=>({n,cur:n,steps:[],ph:'p',p:0}));let k=0,msg='',cls='fb',T=G;
+ btn.hidden=true;A.hidden=true;
+ const lad=(s,act)=>`<div class="ladder fzl${act?' act':''}">${s.steps.map(([a,b])=>`<span>${a}</span><span>${b}</span>`).join('')}${s.cur===1?'<span>1</span><span></span>':`<span class="curn">${s.cur}</span><span class="${act&&s.ph==='p'?'ask':''}">${s.ph==='q'?s.p:act?'?':''}</span>${s.ph==='q'?'<span class="ask">?</span><span></span>':''}`}</div>`;
+ const back=()=>{F.innerHTML='';A.hidden=false;btn.hidden=false;kp=np};
+ function draw(){if(T!==G)return;while(k<st.length&&st[k].cur===1)k++;
+  if(k>=st.length){const all={},com={},f=ns.map(factor);f.forEach(x=>Object.keys(x).forEach(p=>all[p]=Math.max(all[p]||0,x[p])));Object.keys(f[0]).forEach(p=>{if(f.every(x=>x[p]))com[p]=Math.min(...f.map(x=>x[p]))});
+   F.innerHTML=`<div class="expl fzdone"><div class="ladders">${st.map(s=>lad(s,false)).join('')}</div><p class="fzf">${ns.map(n=>`${n} = ${fstr(factor(n))}`).join('<br>')}</p><p>${isG?'<b>MCD</b>: multiplica los factores <b>comunes</b> con el <b>menor</b> exponente.':'<b>mcm</b>: multiplica los factores <b>comunes y no comunes</b> con el <b>mayor</b> exponente.'}${isG&&!Object.keys(com).length?' (Si no hay factores comunes, el MCD es 1.)':''} Ahora escribe el resultado.</p></div>`;
+   A.hidden=false;kp=np;if(onEnd)onEnd();return}
+  const s=st[k];F.innerHTML=`<div class="fzbox"><p class="mstep">Factoriza el <b>${s.n}</b>: ${s.ph==='p'?`¿entre qué número <b>primo</b> divides ${s.cur}?`:`¿cuánto es ${s.cur} : ${s.p}?`}</p>
+   <div class="ladders">${st.map((x,i)=>lad(x,i===k)).join('')}</div><div class="${cls}">${msg||'&nbsp;'}</div><div class="fzA"></div><button class="btn ghost fzx">Volver a la respuesta</button></div>`;
+  F.querySelector('.fzx').onclick=back;
+  numpad(F.querySelector('.fzA'),{onSubmit:v=>{const s=st[k];
+   if(s.ph==='p'){if(isPrime(v)&&s.cur%v===0){s.p=v;s.ph='q';msg='¡Bien!';cls='fb good';beep('tick')}else{msg=!isPrime(v)?`${v} no es primo. Prueba con 2, 3, 5, 7…`:`${s.cur} no se puede dividir entre ${v} de forma exacta.`;cls='fb bad';beep('ko')}}
+   else if(v===s.cur/s.p){s.steps.push([s.cur,s.p]);s.cur=v;s.ph='p';msg=v===1?`¡${s.n} factorizado!`:'¡Correcto!';cls='fb good';beep('ok')}
+   else{msg=`No: ${s.cur} : ${s.p} no es ${v}.`;cls='fb bad';beep('ko')}
+   draw()}})}
+ draw()}
 /* ---------- calcula MCD y mcm ---------- */
-function mcStart(){show('mcalc');qGame({pre:'mc',n:10,gen:S=>{const isG=S.i%2===0?Math.random()<.5:S.lastG!==true;S.lastG=isG;const ns=isG?genMCD():genMCM(),r=isG?gcdN(ns):lcmN(ns),nm=isG?'MCD':'mcm';
- return{kind:'num',skill:isG?'mcd':'mcm',html:`<em>${nm}(${ns.join(', ')})</em> = ?<small>${isG?'Máximo común divisor':'Mínimo común múltiplo'}</small>`,
+function mcStart(){show('mcalc');const S=qGame({pre:'mc',n:10,gen:S=>{const isG=S.i%2===0?Math.random()<.5:S.lastG!==true;S.lastG=isG;const ns=isG?genMCD():genMCM(),r=isG?gcdN(ns):lcmN(ns),nm=isG?'MCD':'mcm';
+ $('#mcF').innerHTML='';$('#mcA').hidden=false;$('#mcFz').hidden=false;
+ return{ns,isG,kind:'num',skill:isG?'mcd':'mcm',html:`<em>${nm}(${ns.join(', ')})</em> = ?<small>${isG?'Máximo común divisor':'Mínimo común múltiplo'}</small>`,
   check:v=>v===r?{ok:true,msg:`¡Correcto! ${nm}(${ns.join(', ')}) = ${r}`}:{ok:false,msg:isG?(ns.every(n=>n%v===0)?`${v} es divisor común, pero hay uno mayor.`:`${v} no divide a ${ns.filter(n=>n%v).join(' ni a ')}.`):(ns.every(n=>v%n===0)?`${v} es múltiplo común, pero hay uno más pequeño.`:`${v} no es múltiplo de ${ns.filter(n=>v%n).join(' ni de ')}.`),final:`${nm}(${ns.join(', ')}) = <b>${r}</b>`},
   help:()=>isG?explainMCD(ns):explainMCM(ns)}},
- end:S=>{const f=S.ok/S.n,st=f>=.9?3:f>=.7?2:f>=.4?1:0;endGame(f===1?'¡Todas a la primera!':'¡Fin!',`${S.ok} de ${S.n} a la primera`,st,mcStart,gScore('m_calc',S.ok,S.n,S.t0),mHome,'mates')}})}
+ end:S=>{const f=S.ok/S.n,st=f>=.9?3:f>=.7?2:f>=.4?1:0;endGame(f===1?'¡Todas a la primera!':'¡Fin!',`${S.ok} de ${S.n} a la primera`,st,mcStart,gScore('m_calc',S.ok,S.n,S.t0),mHome,'mates')}});
+$('#mcFz').onclick=()=>{if(!S.q||S.q.done||!$('#mcNext').hidden)return;mFactorize($('#mcF'),$('#mcA'),S.q.ns,S.q.isG,S.np,$('#mcFz'))}}
 
 /* ---------- problemas ---------- */
 const PROBS={mcd:[
@@ -1952,14 +1980,16 @@ function mpStart(){show('mprob');Object.assign(MP,{t0:performance.now(),t:G,i:0,
 function mpNext(){if(MP.t!==G)return;if(MP.i>=MP.n){const f=MP.ok/MP.n,st=f>=.9?3:f>=.6?2:f>=.3?1:0;return endGame(f===1?'¡Problemas resueltos!':'¡Fin!',`${MP.ok} de ${MP.n} perfectos`,st,mpStart,gScore('m_prob',MP.ok,MP.n,MP.t0),mHome,'mates')}
  const isG=Math.random()<.5,ns=isG?genMCD(true):genMCM(true),T=PROBS[isG?'mcd':'mcm'];Object.assign(MP,{isG,ns,r:isG?gcdN(ns):lcmN(ns),err:0,step:1});
  $('#mpCount').textContent=`${MP.i+1} de ${MP.n}`;$('#mpQ').innerHTML=T[ri(0,T.length-1)](ns);$('#mpFb').textContent='';$('#mpFb').className='fb';$('#mpEx').innerHTML='';$('#mpNext').hidden=true;
+ $('#mpF').innerHTML='';$('#mpA').hidden=false;$('#mpFz').hidden=true;
  $('#mpStep').textContent='1. ¿Qué tienes que calcular?';yesNo($('#mpA'),['MCD','mcm'],(i,b)=>{const good=(i===0)===isG,fb=$('#mpFb');
   fb.className=good?'fb good':'fb bad';fb.innerHTML=(good?'¡Eso es! ':'No: ')+(isG?'Buscamos repartir o cortar en partes iguales <b>lo más grandes posible</b> → número que divide a los dos → <b>MCD</b>.':'Buscamos cuándo <b>vuelven a coincidir</b> o el número más pequeño que contiene a los dos → <b>mcm</b>.');
   b.classList.add(good?'good':'bad');if(!good){MP.err++;$$('#mpA .opt')[isG?0:1].classList.add('good');beep('ko')}else beep('ok');
   setTimeout(()=>{if(MP.t!==G)return;MP.step=2;$('#mpStep').textContent=`2. Calcula el ${isG?'MCD':'mcm'}(${ns.join(', ')}) y escribe la respuesta`;
-   const np=numpad($('#mpA'),{onSubmit:v=>{const fb=$('#mpFb');if(v===MP.r){const good=MP.err===0;mRec('pro',good);if(good)MP.ok++;MP.i++;beep('ok');np.mark('good');fb.className='fb good';fb.innerHTML=`¡Correcto! La respuesta es <b>${MP.r}</b>.`;$('#mpNext').hidden=false;kp=null;$('#mpNext').focus();return}
+   $('#mpFz').hidden=false;const np=MP.np=numpad($('#mpA'),{onSubmit:v=>{const fb=$('#mpFb');if(v===MP.r){$('#mpFz').hidden=true;const good=MP.err===0;mRec('pro',good);if(good)MP.ok++;MP.i++;beep('ok');np.mark('good');fb.className='fb good';fb.innerHTML=`¡Correcto! La respuesta es <b>${MP.r}</b>.`;$('#mpNext').hidden=false;kp=null;$('#mpNext').focus();return}
     MP.err++;beep('ko');np.mark('bad');if(MP.err<3&&!fb.dataset.second){fb.dataset.second='1';fb.className='fb bad';fb.textContent='No es correcto. ¡Prueba otra vez!';setTimeout(()=>{if(MP.t===G)np.unlock()},600);return}
-    delete fb.dataset.second;mRec('pro',false);MP.i++;fb.className='fb bad';fb.innerHTML=`La respuesta es <b>${MP.r}</b>.`;$('#mpEx').innerHTML=isG?explainMCD(ns):explainMCM(ns);$('#mpNext').hidden=false;kp=null}})},1600)})}
+    delete fb.dataset.second;$('#mpFz').hidden=true;mRec('pro',false);MP.i++;fb.className='fb bad';fb.innerHTML=`La respuesta es <b>${MP.r}</b>.`;$('#mpEx').innerHTML=isG?explainMCD(ns):explainMCM(ns);$('#mpNext').hidden=false;kp=null}})},1600)})}
 $('#mpNext').onclick=()=>{delete $('#mpFb').dataset.second;mpNext()};
+$('#mpFz').onclick=()=>{if(MP.step!==2||!$('#mpNext').hidden)return;mFactorize($('#mpF'),$('#mpA'),MP.ns,MP.isG,MP.np,$('#mpFz'))};
 
 /* ---------- contrarreloj ---------- */
 const MK={};
