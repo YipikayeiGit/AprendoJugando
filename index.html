@@ -278,6 +278,43 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-o
 .ewform input:disabled{opacity:.6}
 .ewbtns{display:flex;gap:10px;justify-content:center;margin-top:12px}
 .ewhint{font:800 24px/1.3 "Baloo 2",system-ui,sans-serif;letter-spacing:.06em;text-align:center;min-height:0;margin-top:10px;color:var(--blue);white-space:pre-wrap}
+.mq{max-width:640px;margin:0 auto}
+.np{max-width:340px;margin:0 auto}
+.npchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:40px;margin-bottom:10px}
+.npchips button{min-height:38px;padding:4px 10px;border-radius:12px;background:var(--sun);color:#1b2147;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:20px;display:inline-flex;gap:6px;align-items:center}
+.npchips button span{font-size:15px;opacity:.6}
+.kpg .add{background:var(--blue);color:#fff;box-shadow:0 5px 0 #1a46b8;font-size:18px}
+.npok{width:100%;margin-top:12px}
+.opt.yn{font-size:clamp(24px,5vw,32px)}
+.nchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.nchips span{min-width:40px;text-align:center;padding:4px 8px;border-radius:10px;background:var(--soft);font-weight:800;font-family:"Baloo 2",system-ui,sans-serif;font-size:19px}
+.nchips span.hi{background:var(--sun);color:#1b2147}
+.nchips span.star{background:var(--pink);color:#fff;box-shadow:0 0 0 3px light-dark(#ffd0e0,#5a1030)}
+.dl{margin:8px 0 2px;font-weight:800;color:var(--mute)}
+.lead{font-size:17px;margin:14px 0 6px}
+.res{background:var(--soft);border-radius:16px;padding:12px 14px;margin-top:10px;font-weight:700;line-height:1.5}
+.res .big{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:clamp(28px,6vw,40px);color:var(--pink);margin-top:4px}
+.expl{text-align:left;background:var(--soft);border-radius:16px;padding:10px 14px;margin-top:12px;font-size:16px}
+.expl p{margin:6px 0}
+.expl .nchips span:not(.hi):not(.star){background:var(--card)}
+.ladder{display:inline-grid;grid-template-columns:auto auto;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:22px;line-height:1.35;margin:6px 18px 6px 0;vertical-align:top}
+.ladder .lt{display:none}
+.ladder span:nth-child(odd){text-align:right;padding-right:10px;border-right:3px solid var(--ink)}
+.ladder span:nth-child(even){padding-left:10px;color:var(--blue);min-width:1.4em}
+.ladder.big2{font-size:clamp(26px,6vw,34px)}
+.ladder .curn{color:var(--pink)}.ladder .ask{color:var(--pink)}
+.ladders{display:flex;flex-wrap:wrap;gap:8px}
+.mfgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
+.mlsteps{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.mlsteps .y{font-weight:800;font-size:20px}
+.stp{display:flex;align-items:center;gap:4px;background:var(--soft);border-radius:16px;padding:4px}
+.stp button{width:44px;height:44px;border-radius:12px;background:var(--card);color:var(--ink);font-size:24px;font-weight:800}
+.stp span{min-width:58px;text-align:center;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:30px}
+@media(max-width:600px){.mlsteps .btn{width:100%}}
+.mlbody sup,.prompt sup,.expl sup,.res sup{font-size:.65em}
+.probt{font-size:clamp(18px,4vw,21px);font-weight:700;line-height:1.45;text-align:left;margin:0 0 12px}
+.mstep{font-weight:800;color:var(--mute);margin:0 0 10px}
+@media(max-width:600px){.mfgrid{grid-template-columns:minmax(0,1fr)}.mfgrid #mfL{text-align:center}}
 .mapcard{position:relative}
 .mapw svg.geo{touch-action:none;cursor:grab}
 .zbtns{position:absolute;right:16px;top:16px;display:flex;flex-direction:column;gap:6px;z-index:2}
@@ -674,6 +711,73 @@ button,.tile{touch-action:manipulation}
   </div>
 </div></section>
 
+<!-- MATES: MENÚ -->
+<section class="screen" id="s-mates">
+  <div class="band" style="background:#6a1b9a"><div class="in">
+    <div class="bandtop"><button class="back" data-portal aria-label="Volver al inicio">←<span class="hidem"> Inicio</span></button><h1>Divisibilidad: MCD y mcm</h1></div>
+    <p class="lbl">Nivel</p>
+    <div class="lvls" id="mLv"></div>
+    <div class="lvlinfo" id="mInfo"></div>
+  </div></div>
+  <div class="wrap" style="padding-top:18px"><h2 class="secttl">¿A qué jugamos?</h2><div class="modes" id="mModes"></div></div>
+</section>
+
+<!-- MATES: APRENDE -->
+<section class="screen" id="s-mlearn"><div class="wrap">
+  <div class="bar"><button class="back" data-mates>← Divisibilidad</button><h2>Aprende cómo se hace</h2></div>
+  <div class="card">
+    <div class="mlsteps">
+      <div class="stp"><button id="mlAm" aria-label="Menos">−</button><span id="mlA">12</span><button id="mlAp" aria-label="Más">+</button></div>
+      <span class="y">y</span>
+      <div class="stp"><button id="mlBm" aria-label="Menos">−</button><span id="mlB">18</span><button id="mlBp" aria-label="Más">+</button></div>
+      <button class="btn alt" id="mlRnd">Otros números</button>
+    </div>
+    <div class="seg" id="mlTabs" style="margin-top:14px"></div>
+    <div id="mlBody" class="mlbody"></div>
+  </div>
+</div></section>
+
+<!-- MATES: DIVISORES Y MÚLTIPLOS -->
+<section class="screen" id="s-mdivmul"><div class="wrap">
+  <div class="bar"><button class="back" data-mates>← Divisibilidad</button><h2>Divisores y múltiplos</h2><span class="sp"></span><span class="stat" id="mdCount"></span></div>
+  <div class="card qbox mq"><div class="prompt" id="mdQ"></div><div id="mdA"></div><div class="fb" id="mdFb" aria-live="polite"></div>
+    <div class="mbtns" style="margin-top:6px"><button class="btn ghost" id="mdHelp">Ayuda</button><button class="btn" id="mdNext" hidden>Siguiente →</button></div><div id="mdEx"></div></div>
+</div></section>
+
+<!-- MATES: FACTORIZA -->
+<section class="screen" id="s-mfact"><div class="wrap">
+  <div class="bar"><button class="back" data-mates>← Divisibilidad</button><h2>Factoriza</h2><span class="sp"></span><span class="stat" id="mfCount"></span></div>
+  <div class="card qbox mq"><div class="prompt" id="mfQ"></div><div class="mfgrid"><div id="mfL"></div><div id="mfA"></div></div><div class="fb" id="mfFb" aria-live="polite"></div>
+    <div class="mbtns" style="margin-top:6px"><button class="btn" id="mfNext" hidden>Siguiente →</button></div></div>
+</div></section>
+
+<!-- MATES: CALCULA -->
+<section class="screen" id="s-mcalc"><div class="wrap">
+  <div class="bar"><button class="back" data-mates>← Divisibilidad</button><h2>Calcula MCD y mcm</h2><span class="sp"></span><span class="stat" id="mcCount"></span></div>
+  <div class="card qbox mq"><div class="prompt" id="mcQ"></div><div id="mcA"></div><div class="fb" id="mcFb" aria-live="polite"></div>
+    <div class="mbtns" style="margin-top:6px"><button class="btn ghost" id="mcHelp">Ayuda: ¿cómo se hace?</button><button class="btn" id="mcNext" hidden>Siguiente →</button></div><div id="mcEx"></div></div>
+</div></section>
+
+<!-- MATES: PROBLEMAS -->
+<section class="screen" id="s-mprob"><div class="wrap">
+  <div class="bar"><button class="back" data-mates>← Divisibilidad</button><h2>Problemas</h2><span class="sp"></span><span class="stat" id="mpCount"></span></div>
+  <div class="card qbox mq"><p class="probt" id="mpQ"></p><p class="mstep" id="mpStep"></p><div id="mpA"></div><div class="fb" id="mpFb" aria-live="polite"></div>
+    <div class="mbtns" style="margin-top:6px"><button class="btn" id="mpNext" hidden>Siguiente →</button></div><div id="mpEx"></div></div>
+</div></section>
+
+<!-- MATES: CONTRARRELOJ -->
+<section class="screen" id="s-mclock"><div class="wrap">
+  <div class="bar"><button class="back" data-mates>← Divisibilidad</button><h2>Contrarreloj</h2><span class="sp"></span><span class="stat">Puntos <span id="mkScore">0</span></span><span class="stat"><span id="mkSec">60</span> s</span></div>
+  <div class="tbar"><div id="mkBar" style="width:100%"></div></div>
+  <div class="card qbox mq" style="position:relative"><div class="prompt" id="mkQ"></div><div id="mkA"></div><div class="fb" id="mkFb"></div><div class="cd" id="mkCd"></div></div>
+</div></section>
+
+<!-- MATES: PROGRESO -->
+<section class="screen" id="s-mprog"><div class="wrap">
+  <div class="bar"><button class="back" data-mates>← Divisibilidad</button><h2 id="mgTitle">Mi progreso</h2></div>
+  <div class="card"><div class="mast" id="mgList"></div><div class="mbtns" style="justify-content:flex-start"><button class="btn ghost" id="mReset">Borrar progreso de divisibilidad</button></div></div>
+</div></section>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card" id="modalC"></div></div>
 
 <script>
@@ -691,7 +795,7 @@ const COL=['#ff5a4e','#ffb400','#1fae66','#2b6bff','#a855f7','#ff4f8b','#00b8d9'
 const TIPS={1:'Cualquier número por 1 se queda igual.',2:'Por 2 es el doble: suma el número consigo mismo. 2 × 7 = 7 + 7.',3:'Por 3: el doble y una vez más. 3 × 6 = 12 + 6.',4:'Por 4: el doble del doble. 4 × 6 → 12 → 24.',5:'Por 5 siempre acaba en 0 o en 5. Es la mitad de por 10: 5 × 8 = 80 ÷ 2.',6:'Por 6: haz por 5 y suma el número otra vez. 6 × 7 = 35 + 7.',7:'Por 7: junta por 5 y por 2. 7 × 8 = 40 + 16.',8:'Por 8: doble, doble y doble. 8 × 3 → 6 → 12 → 24.',9:'Por 9: haz por 10 y quita el número. 9 × 7 = 70 − 7. ¡Sus cifras suman 9!',10:'Por 10: pon un cero detrás. 10 × 6 = 60.',11:'Por 11 (hasta el 9) repite la cifra: 11 × 4 = 44.',12:'Por 12: haz por 10 y suma el doble. 12 × 6 = 60 + 12.'};
 const DEF={tables:[2,5,10],max:10,qtype:'result',answer:'options',speed:'normal',count:10,sound:true,hints:true,shape:'apple'};
 let cfg={...DEF},stats={},stars=0,best={};
-function loadProfile(){cfg=Object.assign({...DEF},LS.get('cfg',{}));stats=LS.get('stats',{});stars=RAW.get('apr_p'+pid+'_stars',0);best=LS.get('best',{});if(RAW.get('apr_p'+pid+'_stars_tablas',null)===null)RAW.set('apr_p'+pid+'_stars_tablas',stars);euLoad();bLoad();sLoad();drawWho()}
+function loadProfile(){cfg=Object.assign({...DEF},LS.get('cfg',{}));stats=LS.get('stats',{});stars=RAW.get('apr_p'+pid+'_stars',0);best=LS.get('best',{});if(RAW.get('apr_p'+pid+'_stars_tablas',null)===null)RAW.set('apr_p'+pid+'_stars_tablas',stars);euLoad();bLoad();sLoad();mLoad();drawWho()}
 function drawWho(){const p=cur();$('#who').innerHTML=p?`${avatar(p)}<span class="nm">${esc(p.name)}</span>`:'';$('#starN').textContent=stars}
 let G=0, raf=0;
 const saveCfg=()=>{cfg.tables=cfg.tables.filter(n=>n<=cfg.max);LS.set('cfg',cfg)};
@@ -755,7 +859,7 @@ function answerUI(box,q,cb){kp=null;box.dataset.lock='';
  const d=box.querySelector('.kpd');kp={v:'',key(k){if(box.dataset.lock)return;if(k==='del')this.v=this.v.slice(0,-1);else if(k==='ok'){if(!this.v)return;box.dataset.lock='1';const v=+this.v,good=v===q.ans;d.classList.add(good?'good':'bad');kp=null;cb(v,good);return}else if(this.v.length<3)this.v+=k;d.innerHTML=this.v||'&nbsp;'}};
  const me=kp;box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>me.key(b.dataset.k))}
 document.addEventListener('keydown',e=>{if($('#modal').classList.contains('on')){if(e.key==='Enter'&&document.activeElement&&document.activeElement.tagName==='INPUT'){e.preventDefault();const b=$('#pfSave');b&&b.click()}return}
- if(kp){if(/^\d$/.test(e.key))kp.key(e.key);else if(e.key==='Backspace')kp.key('del');else if(e.key==='Enter'){e.preventDefault();kp.key('ok')}return}
+ if(kp){if(/^\d$/.test(e.key))kp.key(e.key);else if(e.key==='Backspace')kp.key('del');else if(e.key==='Enter'){e.preventDefault();kp.key('ok')}else if(kp.addable&&(e.key===','||e.key===' '||e.key==='+')){e.preventDefault();kp.key('add')}return}
  const n=+e.key;if(n>=1&&n<=4){const o=$$('.screen.on .opt')[n-1];if(o)o.click()}});
 
 /* ---------- navegación y modal ---------- */
@@ -1186,7 +1290,8 @@ const RANKMODS=[
  {id:'tablas',n:'Tablas de multiplicar',pct:id=>tablasPctOf(RAW.get('apr_p'+id+'_tablas_stats',{}))},
  {id:'europa',n:'Países de Europa',pct:id=>euPctOf(RAW.get('apr_p'+id+'_europa_stats',{}))},
  {id:'cuerpo',n:'Huesos y músculos',pct:id=>bPctOf(RAW.get('apr_p'+id+'_cuerpo_stats',{}))},
- {id:'espana',n:'Comunidades',pct:id=>sPctOf(RAW.get('apr_p'+id+'_espana_stats',{}))}];
+ {id:'espana',n:'Comunidades',pct:id=>sPctOf(RAW.get('apr_p'+id+'_espana_stats',{}))},
+ {id:'mates',n:'MCD y mcm',pct:id=>mPctOf(RAW.get('apr_p'+id+'_mates_stats',{}))}];
 let lbMod='tablas';
 function rankStart(){show('rank');rankRender()}
 function rankRender(){$('#lbTabs').innerHTML=RANKMODS.map(m=>`<button class="${m.id===lbMod?'on':''}" data-m="${m.id}">${m.n}</button>`).join('');
@@ -1619,16 +1724,204 @@ function sgRender(){$('#sgTabs').innerHTML=[['ca','Comunidades'],['prov','Provin
   return `<div class="mrow"><span>${c.sh}</span><div class="mbar"><div style="width:${pc}%;background:${c.col}"></div></div><span style="text-align:right">${pc}%</span></div>`}).join('')}
 $('#sReset').onclick=()=>modal('<h2>¿Borrar España?</h2><p>Se borra el progreso y las estrellas de este módulo para este jugador.</p>',[{t:'Sí, borrar',f:()=>{sst={};SS.set('stats',sst);stars-=modStars(pid,'espana');RAW.set('apr_p'+pid+'_stars_espana',0);RAW.set('apr_p'+pid+'_stars',stars);$('#starN').textContent=stars;sgStart()}},{t:'Cancelar',c:'ghost'}]);
 
+/* ================= MÓDULO: DIVISIBILIDAD (MCD Y MCM) ================= */
+const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b,gcdN=a=>a.reduce(gcd),lcmN=a=>a.reduce(lcm);
+const divs=n=>{const r=[];for(let i=1;i<=n;i++)if(n%i===0)r.push(i);return r};
+const isPrime=n=>n>1&&divs(n).length===2;
+const factor=n=>{const f={};let p=2;while(n>1){while(n%p===0){f[p]=(f[p]||0)+1;n/=p}p++}return f};
+const fstr=f=>{const ks=Object.keys(f).map(Number).sort((a,b)=>a-b);return ks.length?ks.map(p=>f[p]>1?`${p}<sup>${f[p]}</sup>`:`${p}`).join(' · '):'1'};
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const lst=a=>a.length>1?a.slice(0,-1).join(', ')+' y '+a[a.length-1]:String(a[0]);
+const MLV={facil:{n:'Fácil',max:30,mcmCap:60,three:0,divMax:36,facMax:60,mulMax:10},medio:{n:'Medio',max:60,mcmCap:180,three:.15,divMax:60,facMax:180,mulMax:15},dificil:{n:'Difícil',max:120,mcmCap:420,three:.35,divMax:100,facMax:420,mulMax:25}};
+const MTS={get:(k,d)=>RAW.get('apr_p'+pid+'_mates_'+k,d),set:(k,v)=>RAW.set('apr_p'+pid+'_mates_'+k,v)};
+let mtst={},mcfg={level:'facil'};
+function mLoad(){mtst=MTS.get('stats',{});mcfg=Object.assign({level:'facil'},MTS.get('cfg',{}))}
+const MSK=[{k:'div',n:'Divisores'},{k:'mul',n:'Múltiplos'},{k:'pri',n:'Primos y divisibilidad'},{k:'fac',n:'Factorizar'},{k:'mcd',n:'MCD'},{k:'mcm',n:'mcm'},{k:'pro',n:'Problemas'}];
+function mRec(k,good){const s=mtst[k]||[0,0,0];s[good?0:1]++;s[2]=good?s[2]+1:0;mtst[k]=s;MTS.set('stats',mtst)}
+const mPctOf=S=>Math.round(MSK.reduce((a,s)=>a+Math.min((S[s.k]||[0,0,0])[2],5)/5,0)/MSK.length*100);
+const LV=()=>MLV[mcfg.level];
+function genMCD(two){const lv=LV();if(!two&&Math.random()<lv.three)for(let t=0;t<300;t++){const g=ri(2,10),m=lv.max/g|0,xs=[ri(1,m),ri(1,m),ri(1,m)],a=xs.map(x=>x*g);if(new Set(a).size===3&&a.every(v=>v>=4)&&gcdN(xs)===1)return a}
+ for(let t=0;t<400;t++){const g=Math.random()<.1?1:ri(2,Math.min(15,lv.max/3|0)),m=lv.max/g|0,x=ri(1,m),y=ri(1,m),a=g*x,b=g*y;if(a!==b&&a>=4&&b>=4&&gcd(x,y)===1)return[a,b].sort((p,q)=>p-q)}return[12,18]}
+function genMCM(two){const lv=LV(),three=!two&&Math.random()<lv.three;for(let t=0;t<500;t++){const n=three?3:2,a=Array.from({length:n},()=>ri(2,three?12:Math.min(30,lv.max/2|0))).sort((p,q)=>p-q),l=lcmN(a);if(new Set(a).size===n&&l<=lv.mcmCap&&l>a[n-1])return a}return[4,6]}
+function genComposite(max,min=12){for(let t=0;t<300;t++){const n=ri(min,max);if(!isPrime(n)&&Object.values(factor(n)).reduce((a,b)=>a+b,0)>=3)return n}return 60}
+
+/* teclado numérico propio (sirve igual en móvil y ordenador) */
+function numpad(box,opt){const st={v:'',items:[],addable:!!opt.list};
+ box.innerHTML=`<div class="np">${opt.list?'<div class="npchips"></div>':''}<div class="kpd npd">&nbsp;</div><div class="kpg">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button class="del" data-k="del">Borrar</button><button data-k="0">0</button>${opt.list?'<button class="add" data-k="add">Añadir</button>':'<button class="ok" data-k="ok">OK</button>'}</div>${opt.list?'<button class="btn npok" data-k="ok">Comprobar</button>':''}</div>`;
+ const d=box.querySelector('.npd'),ch=box.querySelector('.npchips');
+ const draw=()=>{d.innerHTML=st.v||'&nbsp;';if(ch){ch.innerHTML=st.items.length?st.items.map((x,i)=>`<button data-i="${i}" aria-label="Quitar ${x}">${x}<span aria-hidden="true">×</span></button>`).join(''):'<span class="muted">Escribe un número y pulsa Añadir</span>';ch.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(st.lock)return;st.items.splice(+b.dataset.i,1);draw()})}};
+ st.key=k=>{if(st.lock)return;if(k==='del')st.v=st.v.slice(0,-1);
+  else if(k==='add'){if(opt.list&&st.v!==''){const n=+st.v;if(!st.items.includes(n))st.items.push(n);st.v=''}}
+  else if(k==='ok'){if(opt.list){if(st.v!==''){const n=+st.v;if(!st.items.includes(n))st.items.push(n);st.v=''}if(!st.items.length)return;draw();st.lock=true;opt.onSubmit(st.items.slice())}else{if(st.v==='')return;st.lock=true;opt.onSubmit(+st.v)}return}
+  else if(/^\d$/.test(k)&&st.v.length<4)st.v=(st.v==='0'?'':st.v)+k;draw()};
+ st.unlock=(keep)=>{st.lock=false;if(!keep){st.v='';if(!opt.keepItems)st.items=st.items}d.className='kpd npd';draw();kp=st};
+ st.mark=cls=>{d.className='kpd npd '+cls};
+ box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>st.key(b.dataset.k));draw();kp=st;return st}
+function yesNo(box,labels,cb){box.innerHTML=`<div class="opts">${labels.map((t,i)=>`<button class="opt yn" data-i="${i}">${t}</button>`).join('')}</div>`;let lock=false;
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(lock)return;lock=true;cb(+b.dataset.i,b)})}
+
+/* bloques visuales reutilizables (aprender y explicaciones) */
+const chipsHTML=(arr,hi=[],star=null)=>`<div class="nchips">${arr.map(x=>`<span class="${x===star?'star':hi.includes(x)?'hi':''}">${x}</span>`).join('')}</div>`;
+function ladderHTML(n){let rows='',x=n,p=2;const steps=[];while(x>1){while(x%p===0){steps.push([x,p]);x/=p}p++}steps.push([1,'']);return `<div class="ladder">${steps.map(([a,b])=>`<span>${a}</span><span>${b}</span>`).join('')}</div>`}
+function explainMCD(ns){const g=gcdN(ns),f=ns.map(factor),com={};Object.keys(f[0]).forEach(p=>{if(f.every(x=>x[p]))com[p]=Math.min(...f.map(x=>x[p]))});
+ return `<div class="expl"><p><b>Por divisores:</b></p>${ns.map(n=>`<p class="dl">Divisores de ${n}:</p>${chipsHTML(divs(n),divs(g),g)}`).join('')}<p>Los comunes son ${lst(divs(g))}. El <b>mayor</b> es <b>${g}</b>.</p>
+ <p><b>Por factores primos:</b> <br>${ns.map(n=>`${n} = ${fstr(factor(n))}`).join('<br>')}</p><p>Factores <b>comunes</b> con el <b>menor</b> exponente: ${fstr(com)} = <b>${g}</b></p></div>`}
+function explainMCM(ns){const l=lcmN(ns),f=ns.map(factor),all={};f.forEach(x=>Object.keys(x).forEach(p=>all[p]=Math.max(all[p]||0,x[p])));
+ const mult=n=>{const r=[];for(let k=n;k<=l;k+=n)r.push(k);return r};
+ return `<div class="expl"><p><b>Por múltiplos:</b></p>${ns.map(n=>`<p class="dl">Múltiplos de ${n}:</p>${chipsHTML(mult(n).slice(-14),[l],l)}`).join('')}<p>El <b>primer</b> múltiplo que comparten es <b>${l}</b>.</p>
+ <p><b>Por factores primos:</b> <br>${ns.map(n=>`${n} = ${fstr(factor(n))}`).join('<br>')}</p><p>Factores <b>comunes y no comunes</b> con el <b>mayor</b> exponente: ${fstr(all)} = <b>${l}</b></p></div>`}
+
+/* ---------- menú ---------- */
+const mIcon=(t1,t2,c)=>`<svg viewBox="0 0 90 90"><rect x="2" y="2" width="86" height="86" rx="20" fill="#fff" opacity=".6"/><text x="45" y="42" text-anchor="middle" font-family="Baloo 2,system-ui" font-weight="800" font-size="${t1.length>4?20:26}" fill="#1b2147">${t1}</text><text x="45" y="70" text-anchor="middle" font-family="Baloo 2,system-ui" font-weight="800" font-size="24" fill="${c}">${t2}</text></svg>`;
+const MMODES=[
+ {id:'learn',t:'Aprende cómo se hace',d:'Elige dos números y mira sus divisores, múltiplos y factores primos.',bg:'#ffc12e',icon:mIcon('12·18','¿cómo?','#ff4f8b'),g:null},
+ {id:'divmul',t:'Divisores y múltiplos',d:'Escribe divisores y múltiplos, y di si un número es primo o divisible.',bg:'#8fb4ff',icon:mIcon('÷ ×','1,2,3,6','#1d4fd6'),g:'m_divmul'},
+ {id:'fact',t:'Factoriza',d:'Descompón en factores primos con la escalera, paso a paso.',bg:'#8fe0b5',icon:mIcon('60|2','2²·3·5','#138049'),g:'m_fact'},
+ {id:'calc',t:'Calcula MCD y mcm',d:'Escribe el resultado. Si te atascas, pide ayuda.',bg:'#ff9cbd',icon:mIcon('MCD','mcm','#c02b62'),g:'m_calc'},
+ {id:'prob',t:'Problemas',d:'Lee, decide si es de MCD o de mcm y resuélvelo.',bg:'#ffb19e',icon:mIcon('¿MCD?','¿mcm?','#c0372d'),g:'m_prob'},
+ {id:'clock',t:'Contrarreloj',d:'MCD y mcm lo más rápido que puedas.',bg:'#a0e7e5',icon:ICONS.clock,g:'m_reloj'},
+ {id:'prog',t:'Mi progreso',d:'Mira qué parte dominas.',bg:'#c9b6ff',icon:ICONS.progress,g:null}];
+function mHome(){show('mates');mRenderHome()}
+function mRenderHome(){$('#mLv').innerHTML=Object.entries(MLV).map(([k,v])=>`<button class="chip ${mcfg.level===k?'on':''}" data-l="${k}">${v.n}</button>`).join('');
+ $$('#mLv [data-l]').forEach(b=>b.onclick=()=>{mcfg.level=b.dataset.l;MTS.set('cfg',mcfg);mRenderHome()});
+ const lv=LV();$('#mInfo').textContent=`Números hasta ${lv.max}${lv.three?' · a veces con tres números':''}.`;
+ $('#mModes').innerHTML=MMODES.map(m=>`<button class="mode" data-m="${m.id}" style="background:${m.bg}">${m.icon}<div><h3>${m.t}</h3><p>${m.d}</p>${m.g?recLineG(m.g):''}</div></button>`).join('');
+ $$('#mModes [data-m]').forEach(b=>b.onclick=()=>({learn:mlStart,divmul:mdStart,fact:mfStart,calc:mcStart,prob:mpStart,clock:mkStart,prog:mgStart})[b.dataset.m]())}
+
+/* ---------- aprende ---------- */
+const ML={a:12,b:18,tab:'div'};
+function mlStart(){show('mlearn');mlRender()}
+function mlRender(){const{a,b}=ML;$('#mlA').textContent=a;$('#mlB').textContent=b;
+ $('#mlTabs').innerHTML=[['div','Divisores → MCD'],['mul','Múltiplos → mcm'],['fac','Factores primos']].map(([k,t])=>`<button class="${ML.tab===k?'on':''}" data-t="${k}">${t}</button>`).join('');
+ $$('#mlTabs button').forEach(x=>x.onclick=()=>{ML.tab=x.dataset.t;mlRender()});
+ const g=gcd(a,b),l=lcm(a,b);let h='';
+ if(ML.tab==='div'){const c=divs(g);h=`<p class="lead">Los <b>divisores</b> de un número son los que lo dividen de forma exacta (sin que sobre nada).</p>
+  <p class="dl">Divisores de ${a}</p>${chipsHTML(divs(a),c,g)}<p class="dl">Divisores de ${b}</p>${chipsHTML(divs(b),c,g)}
+  <div class="res">Divisores comunes: ${lst(c)}<br>El <b>mayor</b> de ellos es el <b>máximo común divisor</b>:<div class="big">MCD(${a}, ${b}) = ${g}</div></div>`}
+ else if(ML.tab==='mul'){const m=n=>{const r=[];for(let k=n;k<=l+Math.max(a,b);k+=n)r.push(k);return r.slice(0,16)},cm=[];for(let k=l;k<=l*3;k+=l)cm.push(k);
+  h=`<p class="lead">Los <b>múltiplos</b> de un número salen de multiplicarlo por 1, 2, 3, 4… (su tabla de multiplicar).</p>
+  <p class="dl">Múltiplos de ${a}</p>${chipsHTML(m(a),cm,l)}<p class="dl">Múltiplos de ${b}</p>${chipsHTML(m(b),cm,l)}
+  <div class="res">El <b>primer</b> múltiplo que tienen en común es el <b>mínimo común múltiplo</b>:<div class="big">mcm(${a}, ${b}) = ${l}</div></div>`}
+ else{const fa=factor(a),fb=factor(b),com={},all={};Object.keys(fa).forEach(p=>{if(fb[p])com[p]=Math.min(fa[p],fb[p])});[fa,fb].forEach(x=>Object.keys(x).forEach(p=>all[p]=Math.max(all[p]||0,x[p])));
+  h=`<p class="lead">Se divide entre el número <b>primo</b> más pequeño posible (2, 3, 5, 7…) hasta llegar a 1.</p><div class="ladders">${ladderHTML(a)}${ladderHTML(b)}</div>
+  <p>${a} = <b>${fstr(fa)}</b> &nbsp;·&nbsp; ${b} = <b>${fstr(fb)}</b></p>
+  <div class="res"><b>MCD:</b> factores <b>comunes</b> con el <b>menor</b> exponente → ${fstr(com)} = <b>${g}</b><br><b>mcm:</b> factores <b>comunes y no comunes</b> con el <b>mayor</b> exponente → ${fstr(all)} = <b>${l}</b></div>
+  <p class="muted">Truco para comprobar: MCD × mcm = ${g} × ${l} = ${g*l}, que es lo mismo que ${a} × ${b} = ${a*b}.</p>`}
+ $('#mlBody').innerHTML=h}
+const mlSet=(k,d)=>{ML[k]=Math.max(2,Math.min(120,ML[k]+d));mlRender()};
+$('#mlAm').onclick=()=>mlSet('a',-1);$('#mlAp').onclick=()=>mlSet('a',1);$('#mlBm').onclick=()=>mlSet('b',-1);$('#mlBp').onclick=()=>mlSet('b',1);
+$('#mlRnd').onclick=()=>{const p=Math.random()<.5?genMCD(true):genMCM(true);ML.a=p[0];ML.b=p[1];mlRender()};
+
+/* ---------- juego genérico de preguntas escritas ---------- */
+/* cada pregunta: {html, kind:'num'|'list'|'yn', ans, labels, check(v)->{ok,msg}, skill, help()} */
+function qGame(G0){const S=Object.assign({t0:performance.now(),t:G,i:0,ok:0},G0);const pre=S.pre;
+ const fb=$('#'+pre+'Fb'),nx=$('#'+pre+'Next'),hb=$('#'+pre+'Help'),ex=$('#'+pre+'Ex');
+ function next(){if(S.t!==G)return;if(S.i>=S.n)return S.end(S);const q=S.gen(S);S.q=q;S.tries=0;S.helped=false;
+  $('#'+pre+'Count').textContent=`${S.i+1} de ${S.n}`;$('#'+pre+'Q').innerHTML=q.html;fb.textContent='';fb.className='fb';ex.innerHTML='';nx.hidden=true;if(hb)hb.hidden=!q.help;
+  const A=$('#'+pre+'A');if(q.kind==='yn')yesNo(A,q.labels,(i,b)=>answer(i,b));else S.np=numpad(A,{list:q.kind==='list',onSubmit:v=>answer(v)})}
+ function answer(v,btn){if(S.t!==G)return;const r=S.q.check(v);
+  if(r.ok){if(btn)btn.classList.add('good');if(S.tries===0&&!S.helped)mRec(S.q.skill,true);S.ok+=S.tries===0&&!S.helped?1:0;S.i++;beep('ok');fb.className='fb good';fb.innerHTML=r.msg||'¡Correcto!';if(S.np)S.np.mark('good');kp=null;
+   if(r.show)ex.innerHTML=r.show;setTimeout(()=>{if(S.t===G&&S.q&&S.i>0)next()},r.show?2600:1300);S.q.done=true;return}
+  S.tries++;beep('ko');if(btn)btn.classList.add('bad');
+  if(S.q.kind!=='yn'&&S.tries<2){fb.className='fb bad';fb.innerHTML=(r.msg||'No es correcto.')+' ¡Prueba otra vez!';S.np.mark('bad');setTimeout(()=>{if(S.t===G)S.np.unlock()},600);return}
+  mRec(S.q.skill,false);S.i++;fb.className='fb bad';fb.innerHTML=r.final||r.msg;if(S.np)S.np.mark('bad');kp=null;if(S.q.kind==='yn')$$('#'+pre+'A .opt').forEach((o,i)=>{if(i===S.q.ans)o.classList.add('good')});
+  ex.innerHTML=S.q.help?S.q.help():'';nx.hidden=false;nx.focus()}
+ nx.onclick=()=>next();if(hb)hb.onclick=()=>{if(!S.q||!S.q.help)return;S.helped=true;ex.innerHTML=S.q.help();hb.hidden=true};
+ next();return S}
+
+/* ---------- divisores y múltiplos ---------- */
+function mdStart(){show('mdivmul');const lv=LV();
+ qGame({pre:'md',n:10,gen:S=>{const r=Math.random();
+  if(r<.3){let n;do{n=ri(6,lv.divMax)}while(divs(n).length<4);const d=divs(n);return{kind:'list',skill:'div',html:`Escribe <b>todos</b> los divisores de <em>${n}</em>`,
+   check:v=>{const miss=d.filter(x=>!v.includes(x)),extra=v.filter(x=>!d.includes(x));return miss.length||extra.length?{ok:false,msg:`${extra.length?`${lst(extra)} no ${extra.length>1?'son divisores':'es divisor'} de ${n}. `:''}${miss.length?`Te ${miss.length>1?'faltan':'falta'} ${miss.length}.`:''}`,final:`Los divisores de ${n} son: <b>${d.join(', ')}</b>`}:{ok:true,msg:`¡Perfecto! ${d.join(', ')}`}},help:()=>`<div class="expl"><p>Prueba a dividir ${n} entre 1, 2, 3… Si la división es exacta, es divisor. Van por parejas:</p><p>${d.filter(x=>x*x<=n).map(x=>`${x} × ${n/x}`).join(' &nbsp;·&nbsp; ')}</p></div>`}}
+  if(r<.55){const n=ri(2,lv.mulMax),k=Math.random()<.5?5:ri(4,6),m=Array.from({length:k},(_,i)=>n*(i+1));return{kind:'list',skill:'mul',html:`Escribe los <b>${k} primeros</b> múltiplos de <em>${n}</em><small>Sin contar el 0</small>`,
+   check:v=>{const miss=m.filter(x=>!v.includes(x)),extra=v.filter(x=>!m.includes(x));return miss.length||extra.length?{ok:false,msg:`${extra.length?`${lst(extra)} no ${extra.length>1?'están':'está'} entre los ${k} primeros. `:''}${miss.length?`Te ${miss.length>1?'faltan':'falta'} ${miss.length}.`:''}`,final:`Son: <b>${m.join(', ')}</b>`}:{ok:true,msg:`¡Muy bien! ${m.join(', ')}`}},help:()=>`<div class="expl"><p>Multiplica ${n} por 1, 2, 3…: ${n} × 1 = ${n}, ${n} × 2 = ${n*2}…</p></div>`}}
+  if(r<.75){let n=ri(2,lv.divMax);if(Math.random()<.5)while(!isPrime(n))n=ri(2,lv.divMax);const p=isPrime(n),d=divs(n);return{kind:'yn',skill:'pri',labels:['Primo','Compuesto'],ans:p?0:1,html:`¿El <em>${n}</em> es primo o compuesto?<small>Primo: solo se puede dividir entre 1 y él mismo</small>`,
+   check:i=>({ok:i===(p?0:1),msg:p?`¡Sí! ${n} es primo: solo tiene los divisores 1 y ${n}.`:`¡Sí! ${n} es compuesto: tiene más divisores (${d.join(', ')}).`,final:p?`${n} es <b>primo</b>: solo se divide entre 1 y ${n}.`:`${n} es <b>compuesto</b>: sus divisores son ${d.join(', ')}.`})}}
+  const D=[[2,'termina en 0, 2, 4, 6 u 8'],[3,'la suma de sus cifras es múltiplo de 3'],[5,'termina en 0 o en 5'],[10,'termina en 0'],[9,'la suma de sus cifras es múltiplo de 9'],[4,'sus dos últimas cifras forman un múltiplo de 4']][ri(0,mcfg.level==='facil'?3:5)];
+  let n=ri(20,lv.divMax*3);if(Math.random()<.5)n=n-n%D[0];const y=n%D[0]===0,sum=String(n).split('').reduce((a,b)=>a+ +b,0);
+  return{kind:'yn',skill:'pri',labels:['Sí','No'],ans:y?0:1,html:`¿<em>${n}</em> es divisible entre <b>${D[0]}</b>?<small>Truco: es divisible entre ${D[0]} si ${D[1]}</small>`,
+   check:i=>({ok:i===(y?0:1),msg:`¡Bien! ${n} ${y?'sí':'no'} es divisible entre ${D[0]}${D[0]===3||D[0]===9?` (sus cifras suman ${sum})`:''}.`,final:`${n} <b>${y?'sí':'no'}</b> es divisible entre ${D[0]}: ${n} : ${D[0]} = ${Math.floor(n/D[0])}${y?'':` y sobran ${n%D[0]}`}.`})}},
+  end:S=>{const f=S.ok/S.n,st=f>=.9?3:f>=.7?2:f>=.4?1:0;endGame(f===1?'¡Todas bien!':'¡Fin!',`${S.ok} de ${S.n} a la primera`,st,mdStart,gScore('m_divmul',S.ok,S.n,S.t0),mHome,'mates')}})}
+
+/* ---------- factoriza con la escalera ---------- */
+const MF={};
+function mfStart(){show('mfact');Object.assign(MF,{t0:performance.now(),t:G,i:0,n:5,ok:0});mfNew()}
+function mfNew(){if(MF.t!==G)return;if(MF.i>=MF.n){const f=MF.ok/MF.n,st=f>=.9?3:f>=.7?2:f>=.4?1:0;return endGame(f===1?'¡Factorización perfecta!':'¡Fin!',`${MF.ok} de ${MF.n} sin fallos`,st,mfStart,gScore('m_fact',MF.ok,MF.n,MF.t0),mHome,'mates')}
+ const N=genComposite(LV().facMax);Object.assign(MF,{N,cur:N,steps:[],err:0,phase:'p',p:0});$('#mfCount').textContent=`${MF.i+1} de ${MF.n}`;$('#mfFb').textContent='';$('#mfFb').className='fb';$('#mfNext').hidden=true;mfDraw()}
+function mfDraw(){const done=MF.cur===1;$('#mfL').innerHTML=`<div class="ladder big2">${MF.steps.map(([a,b])=>`<span>${a}</span><span>${b}</span>`).join('')}<span class="${done?'':'curn'}">${MF.cur}</span><span class="${MF.phase==='p'&&!done?'ask':''}">${MF.phase==='q'?MF.p:done?'':'?'}</span>${MF.phase==='q'?`<span class="ask">?</span><span></span>`:''}</div>`;
+ if(done){const f=factor(MF.N);$('#mfQ').innerHTML=`¡Hecho! <em>${MF.N}</em> = ${fstr(f)}`;$('#mfA').innerHTML='';kp=null;const good=MF.err===0;mRec('fac',good);if(good)MF.ok++;MF.i++;
+  const fb=$('#mfFb');fb.className=good?'fb good':'fb';fb.textContent=good?'¡Sin ningún fallo!':`Con ${MF.err} ${MF.err===1?'fallo':'fallos'}. ¡Sigue practicando!`;beep(good?'win':'ok');$('#mfNext').hidden=false;$('#mfNext').focus();return}
+ $('#mfQ').innerHTML=MF.phase==='p'?`Descompón <em>${MF.N}</em><small>¿Entre qué número <b>primo</b> divides ${MF.cur}?</small>`:`<em>${MF.cur} : ${MF.p}</em> = ?<small>Escribe el resultado de la división</small>`;
+ numpad($('#mfA'),{onSubmit:v=>mfAns(v)})}
+function mfAns(v){const fb=$('#mfFb');
+ if(MF.phase==='p'){if(isPrime(v)&&MF.cur%v===0){const small=Object.keys(factor(MF.cur)).map(Number)[0];MF.p=v;MF.phase='q';fb.className='fb good';fb.textContent=v===small?'¡Bien elegido!':`Vale, ${v} sirve. (Lo normal es empezar por el más pequeño, ${small}.)`;beep('tick');return mfDraw()}
+  MF.err++;beep('ko');fb.className='fb bad';fb.textContent=!isPrime(v)?`${v} no es primo. Prueba con 2, 3, 5, 7…`:`${MF.cur} no se puede dividir entre ${v} de forma exacta.`;return setTimeout(()=>{if(MF.t===G)mfDraw()},500)}
+ if(v===MF.cur/MF.p){MF.steps.push([MF.cur,MF.p]);MF.cur=v;MF.phase='p';fb.className='fb good';fb.textContent='¡Correcto!';beep('ok');return mfDraw()}
+ MF.err++;beep('ko');fb.className='fb bad';fb.textContent=`No: ${MF.cur} : ${MF.p} no es ${v}. ¡Prueba otra vez!`;setTimeout(()=>{if(MF.t===G)mfDraw()},500)}
+$('#mfNext').onclick=()=>mfNew();
+
+/* ---------- calcula MCD y mcm ---------- */
+function mcStart(){show('mcalc');qGame({pre:'mc',n:10,gen:S=>{const isG=S.i%2===0?Math.random()<.5:S.lastG!==true;S.lastG=isG;const ns=isG?genMCD():genMCM(),r=isG?gcdN(ns):lcmN(ns),nm=isG?'MCD':'mcm';
+ return{kind:'num',skill:isG?'mcd':'mcm',html:`<em>${nm}(${ns.join(', ')})</em> = ?<small>${isG?'Máximo común divisor':'Mínimo común múltiplo'}</small>`,
+  check:v=>v===r?{ok:true,msg:`¡Correcto! ${nm}(${ns.join(', ')}) = ${r}`}:{ok:false,msg:isG?(ns.every(n=>n%v===0)?`${v} es divisor común, pero hay uno mayor.`:`${v} no divide a ${ns.filter(n=>n%v).join(' ni a ')}.`):(ns.every(n=>v%n===0)?`${v} es múltiplo común, pero hay uno más pequeño.`:`${v} no es múltiplo de ${ns.filter(n=>v%n).join(' ni de ')}.`),final:`${nm}(${ns.join(', ')}) = <b>${r}</b>`},
+  help:()=>isG?explainMCD(ns):explainMCM(ns)}},
+ end:S=>{const f=S.ok/S.n,st=f>=.9?3:f>=.7?2:f>=.4?1:0;endGame(f===1?'¡Todas a la primera!':'¡Fin!',`${S.ok} de ${S.n} a la primera`,st,mcStart,gScore('m_calc',S.ok,S.n,S.t0),mHome,'mates')}})}
+
+/* ---------- problemas ---------- */
+const PROBS={mcd:[
+ ([a,b])=>`Tenemos <b>${a}</b> caramelos de fresa y <b>${b}</b> de limón. Queremos hacer bolsas iguales, <b>lo más grandes posible</b>, sin mezclar sabores y sin que sobre ninguno. ¿Cuántos caramelos irán en cada bolsa?`,
+ ([a,b])=>`Queremos cortar dos cuerdas de <b>${a}</b> m y <b>${b}</b> m en trozos iguales, <b>lo más largos posible</b>, sin que sobre nada. ¿Cuántos metros medirá cada trozo?`,
+ ([a,b])=>`En un campamento hay <b>${a}</b> niños y <b>${b}</b> niñas. Queremos hacer grupos con el mismo número de personas, <b>lo más grandes posible</b>, sin mezclar niños y niñas. ¿Cuántas personas habrá en cada grupo?`,
+ ([a,b])=>`Una pared mide <b>${a}</b> dm de largo y <b>${b}</b> dm de alto. Queremos cubrirla con azulejos cuadrados <b>lo más grandes posible</b>, sin cortar ninguno. ¿Cuántos decímetros medirá el lado de cada azulejo?`,
+ ([a,b])=>`Una frutería tiene <b>${a}</b> manzanas y <b>${b}</b> peras. Quiere ponerlas en cajas con la misma cantidad de fruta, <b>la mayor posible</b>, sin mezclar. ¿Cuántas frutas irán en cada caja?`],
+ mcm:[
+ ([a,b])=>`Un autobús pasa por la parada cada <b>${a}</b> minutos y otro cada <b>${b}</b> minutos. Acaban de pasar los dos a la vez. ¿Dentro de <b>cuántos minutos</b> volverán a coincidir?`,
+ ([a,b])=>`Marta va a la piscina cada <b>${a}</b> días y Leo cada <b>${b}</b> días. Hoy han coincidido. ¿Dentro de cuántos días <b>volverán a coincidir</b>?`,
+ ([a,b])=>`Una luz roja se enciende cada <b>${a}</b> segundos y una verde cada <b>${b}</b> segundos. Ahora se encienden juntas. ¿Dentro de cuántos segundos <b>volverán a encenderse a la vez</b>?`,
+ ([a,b])=>`¿Cuál es el <b>menor</b> número de cromos que se puede repartir en paquetes de <b>${a}</b> y también en paquetes de <b>${b}</b> sin que sobre ninguno?`,
+ ([a,b])=>`Dos ruedas dentadas tienen <b>${a}</b> y <b>${b}</b> dientes. Empiezan a girar con una marca juntas. ¿Cuántos dientes tienen que pasar como mínimo para que las marcas <b>vuelvan a coincidir</b>?`]};
+const MP={};
+function mpStart(){show('mprob');Object.assign(MP,{t0:performance.now(),t:G,i:0,n:6,ok:0});mpNext()}
+function mpNext(){if(MP.t!==G)return;if(MP.i>=MP.n){const f=MP.ok/MP.n,st=f>=.9?3:f>=.6?2:f>=.3?1:0;return endGame(f===1?'¡Problemas resueltos!':'¡Fin!',`${MP.ok} de ${MP.n} perfectos`,st,mpStart,gScore('m_prob',MP.ok,MP.n,MP.t0),mHome,'mates')}
+ const isG=Math.random()<.5,ns=isG?genMCD(true):genMCM(true),T=PROBS[isG?'mcd':'mcm'];Object.assign(MP,{isG,ns,r:isG?gcdN(ns):lcmN(ns),err:0,step:1});
+ $('#mpCount').textContent=`${MP.i+1} de ${MP.n}`;$('#mpQ').innerHTML=T[ri(0,T.length-1)](ns);$('#mpFb').textContent='';$('#mpFb').className='fb';$('#mpEx').innerHTML='';$('#mpNext').hidden=true;
+ $('#mpStep').textContent='1. ¿Qué tienes que calcular?';yesNo($('#mpA'),['MCD','mcm'],(i,b)=>{const good=(i===0)===isG,fb=$('#mpFb');
+  fb.className=good?'fb good':'fb bad';fb.innerHTML=(good?'¡Eso es! ':'No: ')+(isG?'Buscamos repartir o cortar en partes iguales <b>lo más grandes posible</b> → número que divide a los dos → <b>MCD</b>.':'Buscamos cuándo <b>vuelven a coincidir</b> o el número más pequeño que contiene a los dos → <b>mcm</b>.');
+  b.classList.add(good?'good':'bad');if(!good){MP.err++;$$('#mpA .opt')[isG?0:1].classList.add('good');beep('ko')}else beep('ok');
+  setTimeout(()=>{if(MP.t!==G)return;MP.step=2;$('#mpStep').textContent=`2. Calcula el ${isG?'MCD':'mcm'}(${ns.join(', ')}) y escribe la respuesta`;
+   const np=numpad($('#mpA'),{onSubmit:v=>{const fb=$('#mpFb');if(v===MP.r){const good=MP.err===0;mRec('pro',good);if(good)MP.ok++;MP.i++;beep('ok');np.mark('good');fb.className='fb good';fb.innerHTML=`¡Correcto! La respuesta es <b>${MP.r}</b>.`;$('#mpNext').hidden=false;kp=null;$('#mpNext').focus();return}
+    MP.err++;beep('ko');np.mark('bad');if(MP.err<3&&!fb.dataset.second){fb.dataset.second='1';fb.className='fb bad';fb.textContent='No es correcto. ¡Prueba otra vez!';setTimeout(()=>{if(MP.t===G)np.unlock()},600);return}
+    delete fb.dataset.second;mRec('pro',false);MP.i++;fb.className='fb bad';fb.innerHTML=`La respuesta es <b>${MP.r}</b>.`;$('#mpEx').innerHTML=isG?explainMCD(ns):explainMCM(ns);$('#mpNext').hidden=false;kp=null}})},1600)})}
+$('#mpNext').onclick=()=>{delete $('#mpFb').dataset.second;mpNext()};
+
+/* ---------- contrarreloj ---------- */
+const MK={};
+function mkStart(){show('mclock');Object.assign(MK,{t:G,score:0,combo:0,ok:0,dur:60,run:false});$('#mkScore').textContent=0;$('#mkSec').textContent=60;$('#mkBar').style.width='100%';$('#mkQ').innerHTML='';$('#mkA').innerHTML='';$('#mkFb').textContent='';
+ countdown($('#mkCd'),()=>{MK.t0=performance.now();MK.end=MK.t0+MK.dur*1000;MK.run=true;raf=requestAnimationFrame(mkTick);mkNext()})}
+function mkTick(now){if(MK.t!==G||!MK.run)return;const left=Math.max(0,(MK.end-now)/1000);$('#mkSec').textContent=Math.ceil(left);$('#mkBar').style.width=(left/MK.dur*100)+'%';if(left<=0){MK.run=false;kp=null;$$('#mkA button').forEach(b=>b.disabled=true);const s=MK.score,st=s>=16?3:s>=9?2:s>=4?1:0;return endGame('¡Tiempo!',`${s} puntos · ${MK.ok} aciertos`,st,mkStart,gScore('m_reloj',s,0,MK.t0),mHome,'mates')}raf=requestAnimationFrame(mkTick)}
+function mkNext(){if(MK.t!==G||!MK.run)return;const isG=Math.random()<.5,ns=isG?genMCD(true):genMCM(true),r=isG?gcdN(ns):lcmN(ns),nm=isG?'MCD':'mcm';$('#mkQ').innerHTML=`<em>${nm}(${ns.join(', ')})</em> = ?`;
+ const np=numpad($('#mkA'),{onSubmit:v=>{if(!MK.run)return;const fb=$('#mkFb');if(v===r){MK.combo++;MK.ok++;MK.score+=1+Math.min(2,Math.floor(MK.combo/4));$('#mkScore').textContent=MK.score;mRec(isG?'mcd':'mcm',true);beep('ok');fb.className='fb good';fb.textContent=MK.combo>=4?`¡Racha de ${MK.combo}!`:'¡Bien!';np.mark('good');setTimeout(mkNext,300)}
+  else{MK.combo=0;mRec(isG?'mcd':'mcm',false);beep('ko');fb.className='fb bad';fb.textContent=`${nm}(${ns.join(', ')}) = ${r}`;np.mark('bad');setTimeout(mkNext,1400)}}})}
+
+/* ---------- progreso ---------- */
+function mgStart(){show('mprog');const p=cur();$('#mgTitle').textContent=p?`Divisibilidad de ${p.name}: ${mPctOf(mtst)}%`:'Mi progreso';
+ $('#mgList').innerHTML=MSK.map(s=>{const x=mtst[s.k]||[0,0,0],pc=Math.min(x[2],5)*20;return `<div class="mrow" style="grid-template-columns:11em minmax(0,1fr) 5.5em"><span>${s.n}</span><div class="mbar"><div style="width:${pc}%;background:${x[2]>=5?'var(--green)':x[2]===0&&x[1]?'var(--red)':'var(--sun)'}"></div></div><span style="text-align:right;font-size:14px">${x[2]>=5?'¡Dominado!':`${Math.min(x[2],5)}/5 seguidas`}</span></div>`}).join('')+
+  `<p class="muted" style="margin:10px 0 0">Cada parte se domina con 5 aciertos seguidos a la primera. Un fallo vuelve a empezar la cuenta.</p>`}
+$('#mReset').onclick=()=>modal('<h2>¿Borrar divisibilidad?</h2><p>Se borra el progreso y las estrellas de este módulo para este jugador.</p>',[{t:'Sí, borrar',f:()=>{mtst={};MTS.set('stats',mtst);stars-=modStars(pid,'mates');RAW.set('apr_p'+pid+'_stars_mates',0);RAW.set('apr_p'+pid+'_stars',stars);$('#starN').textContent=stars;mgStart()}},{t:'Cancelar',c:'ghost'}]);
+
 /* ---------- récords por minijuego (de todos los jugadores de este dispositivo) ---------- */
 /* kind: hits = aciertos de N (y menos tiempo) · pts = puntos · fails = menos fallos · moves = menos intentos */
 const GAMES={
  t_cohete:{n:'Cohete',mod:'tablas',kind:'hits'},t_globos:{n:'Globos',mod:'tablas',kind:'pts',sp:1},t_reloj:{n:'Contrarreloj',mod:'tablas',kind:'pts',sp:1},t_parejas:{n:'Parejas',mod:'tablas',kind:'moves'},
  c_donde:{n:'¿Dónde está?',mod:'cuerpo',kind:'hits'},c_etiquetas:{n:'Pon las etiquetas',mod:'cuerpo',kind:'fails'},c_quees:{n:'¿Qué es?',mod:'cuerpo',kind:'hits'},c_sort:{n:'¿Hueso o músculo?',mod:'cuerpo',kind:'pts',sp:1},c_parejas:{n:'Parejas',mod:'cuerpo',kind:'moves'},
  e_donde:{n:'¿Dónde está?',mod:'europa',kind:'hits'},
+ m_divmul:{n:'Divisores y múltiplos',mod:'mates',kind:'hits',lv:1},m_fact:{n:'Factoriza',mod:'mates',kind:'hits',lv:1},m_calc:{n:'Calcula MCD y mcm',mod:'mates',kind:'hits',lv:1},m_prob:{n:'Problemas',mod:'mates',kind:'hits',lv:1},m_reloj:{n:'Contrarreloj',mod:'mates',kind:'pts',lv:1},
  s_donde:{n:'¿Dónde está? (comunidades)',mod:'espana',kind:'hits'},s_dondep:{n:'¿Dónde está? (provincias)',mod:'espana',kind:'hits'},s_coloca:{n:'Coloca las comunidades',mod:'espana',kind:'fails'},s_colocap:{n:'Coloca las 52 provincias',mod:'espana',kind:'fails'},s_quees:{n:'¿De qué comunidad es?',mod:'espana',kind:'hits'},s_parejas2:{n:'Parejas provincia-comunidad',mod:'espana',kind:'moves'},e_coloca:{n:'Coloca los países',mod:'europa',kind:'fails'},e_capitales:{n:'Capitales',mod:'europa',kind:'hits'},e_escribe:{n:'Escríbelo',mod:'europa',kind:'hits'},e_parejas:{n:'Parejas',mod:'europa',kind:'moves'}};
 const MODE2G={tablas:{rocket:'t_cohete',balloons:'t_globos',clock:'t_reloj',memory:'t_parejas'},europa:{where:'e_donde',place:'e_coloca',cap:'e_capitales',write:'e_escribe',mem:'e_parejas'},cuerpo:{where:'c_donde',place:'c_etiquetas',quiz:'c_quees',sort:'c_sort',mem:'c_parejas'}};
 const SPN={tranquila:'tranquila',normal:'normal',rapida:'rápida'};
-const gKey=(g,sp=cfg.speed)=>GAMES[g].sp?g+'_'+sp:g;
+const gKey=(g,sp=cfg.speed)=>GAMES[g].sp?g+'_'+sp:GAMES[g].lv?g+'_'+mcfg.level:g;
+const gTag=g=>GAMES[g].sp?` <small>(velocidad ${SPN[cfg.speed]})</small>`:GAMES[g].lv?` <small>(nivel ${MLV[mcfg.level].n.toLowerCase()})</small>`:'';
 const gGet=(id,key)=>RAW.get('apr_p'+id+'_gs_'+key,null);
 function gBetter(g,x,y){if(!y)return true;if(!x)return false;const k=GAMES[g].kind;
  if(k==='hits'){const a=x.a/x.n,b=y.a/y.n;return a!==b?a>b:x.t<y.t}if(k==='pts')return x.a>y.a;return x.a!==y.a?x.a<y.a:x.t<y.t}
@@ -1638,11 +1931,11 @@ function gRowsHTML(g,rows,max=99){return rows.slice(0,max).map((r,i)=>`<div clas
 /* guarda la partida y devuelve el bloque de récords para la ventana final */
 function gScore(g,a,n,t0){const s={a,n:n||0,t:Math.max(1,Math.round((performance.now()-(t0||performance.now()))/1000)),d:Date.now()},key=gKey(g),old=gGet(pid,key),rec=gBetter(g,s,old);
  if(rec)RAW.set('apr_p'+pid+'_gs_'+key,s);const rows=gBoard(g,key);
- return `<div class="gbox">${rec&&old?'<p class="newrec">¡Nuevo récord personal!</p>':rec?'<p class="newrec">¡Primer récord guardado!</p>':`<p class="muted" style="margin:0 0 6px">Tu récord: <b>${gFmt(g,old)}</b></p>`}<h3>Ranking de ${GAMES[g].n}${GAMES[g].sp?` <small>(velocidad ${SPN[cfg.speed]})</small>`:''}</h3>${gRowsHTML(g,rows,5)}${profiles.length<2?'<p class="muted" style="margin:6px 0 0;font-size:14px">Cuando juegue otro jugador, aparecerá aquí.</p>':''}</div>`}
+ return `<div class="gbox">${rec&&old?'<p class="newrec">¡Nuevo récord personal!</p>':rec?'<p class="newrec">¡Primer récord guardado!</p>':`<p class="muted" style="margin:0 0 6px">Tu récord: <b>${gFmt(g,old)}</b></p>`}<h3>Ranking de ${GAMES[g].n}${gTag(g)}</h3>${gRowsHTML(g,rows,5)}${profiles.length<2?'<p class="muted" style="margin:6px 0 0;font-size:14px">Cuando juegue otro jugador, aparecerá aquí.</p>':''}</div>`}
 const recLine=(mod,m)=>recLineG(MODE2G[mod]&&MODE2G[mod][m]);
 const recLineG=g=>{if(!g||!pid)return'';const s=gGet(pid,gKey(g)),top=gBoard(g)[0];
  return `<span class="recl">${s?`Tu récord: ${gFmt(g,s)}`:'Sin récord todavía'}${top&&top.p.id!==pid?` · 1.º ${esc(top.p.name)}`:''}</span>`};
-function gRankHTML(mod){return Object.keys(GAMES).filter(g=>GAMES[g].mod===mod).map(g=>{const rows=gBoard(g);return `<div class="card gcard"><h3>${GAMES[g].n}${GAMES[g].sp?` <small>(velocidad ${SPN[cfg.speed]})</small>`:''}</h3>${rows.length?gRowsHTML(g,rows):'<p class="muted" style="margin:4px 0 0">Nadie ha jugado todavía.</p>'}</div>`}).join('')}
+function gRankHTML(mod){return Object.keys(GAMES).filter(g=>GAMES[g].mod===mod).map(g=>{const rows=gBoard(g);return `<div class="card gcard"><h3>${GAMES[g].n}${gTag(g)}</h3>${rows.length?gRowsHTML(g,rows):'<p class="muted" style="margin:4px 0 0">Nadie ha jugado todavía.</p>'}</div>`}).join('')}
 
 /* ---------- inicio general y módulos ---------- */
 /* Para añadir un módulo nuevo: añade su pantalla y una entrada aquí con open() */
@@ -1655,7 +1948,9 @@ const MODULES=[
  {id:'espana',t:'Comunidades y provincias',d:'El mapa político de España: coloca las comunidades autónomas y sus provincias.',bg:'#ffadad',open:sHome,prog:()=>`Dominado: ${sPctOf(sst)}% de comunidades y provincias`,
   icon:esIcon(110)},
  {id:'europa',t:'Países de Europa',d:'Países y capitales: explora el mapa, coloca países y adivina capitales.',bg:'#7fd6e3',open:euHome,prog:()=>`Dominado: ${euPctOf(eust)}% de países y capitales`,
-  icon:tilesIcon(ZONES.map(z=>z.c)).replace('viewBox="0 0 90 90"','viewBox="0 0 90 90" width="110" height="110"')}];
+  icon:tilesIcon(ZONES.map(z=>z.c)).replace('viewBox="0 0 90 90"','viewBox="0 0 90 90" width="110" height="110"')},
+ {id:'mates',t:'Divisibilidad: MCD y mcm',d:'Divisores, múltiplos, factores primos, MCD, mcm y problemas. Escribiendo tú los resultados.',bg:'#d7b8ff',open:mHome,prog:()=>`Dominado: ${mPctOf(mtst)}%`,
+  icon:mIcon('MCD','mcm','#6a1b9a').replace('viewBox="0 0 90 90"','viewBox="0 0 90 90" width="110" height="110"')}];
 function portal(){show('portal');const p=cur();$('#hello').textContent=p?`¡Hola, ${p.name}!`:'¡Hola!';
  $('#mods').innerHTML=MODULES.map((m,i)=>`<button class="mod" data-i="${i}" style="background:${m.bg}">${m.icon}<div><h3>${m.t}</h3><p>${m.d}</p><div class="prog">${m.prog?esc(m.prog()):''}</div></div></button>`).join('')+
   `<div class="mod soon"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="44" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="10 9"/><path d="M55 36v38M36 55h38" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg><div><h3>Más módulos</h3><p>Aquí irán apareciendo nuevos temas para practicar.</p></div></div>`;
@@ -1687,6 +1982,7 @@ if(!profiles.find(p=>p.id===pid))pid=profiles[0]?profiles[0].id:null;
 $$('[data-eu]').forEach(b=>b.onclick=euHome);
 $$('[data-body]').forEach(b=>b.onclick=bHome);
 $$('[data-es]').forEach(b=>b.onclick=sHome);
+$$('[data-mates]').forEach(b=>b.onclick=mHome);
 $$('[data-portal]').forEach(b=>b.onclick=portal);
 if(pid){loadProfile();portal()}else{drawWho();portal();editProfile(null)}
 }
