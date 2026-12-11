@@ -287,7 +287,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-o
 .zcmp.sm{font-size:clamp(26px,6vw,36px)}
 .prompt em.zlong{font-size:.82em;white-space:normal}
 .prompt .probt{font-size:clamp(17px,4vw,20px);font-family:inherit}
-.kpg .sgn{background:var(--sun);color:#1b2147;box-shadow:0 5px 0 #c99400;font-size:22px}
+.kpg .sgn{font-size:34px;border:3px solid transparent}
+.kpg .sgn.sgplus.on{background:#2563eb;color:#fff;box-shadow:0 5px 0 #1a46b8}
+.kpg .sgn.sgminus.on{background:#e0457b;color:#fff;box-shadow:0 5px 0 #a8285a}
+.kpg .wide{grid-column:1/-1}
 .zbig{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:clamp(30px,7vw,42px);color:var(--pink);margin:12px 0 4px}
 .zbig.sm{font-size:clamp(22px,5vw,30px);color:var(--blue);margin-top:0}
 .zop{margin:0}.zop button{min-width:48px;font-size:24px}
@@ -932,7 +935,7 @@ function answerUI(box,q,cb){kp=null;box.dataset.lock='';
  const d=box.querySelector('.kpd');kp={v:'',key(k){if(box.dataset.lock)return;if(k==='del')this.v=this.v.slice(0,-1);else if(k==='ok'){if(!this.v)return;box.dataset.lock='1';const v=+this.v,good=v===q.ans;d.classList.add(good?'good':'bad');kp=null;cb(v,good);return}else if(this.v.length<3)this.v+=k;d.innerHTML=this.v||'&nbsp;'}};
  const me=kp;box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>me.key(b.dataset.k))}
 document.addEventListener('keydown',e=>{if($('#modal').classList.contains('on')){if(e.key==='Enter'&&document.activeElement&&document.activeElement.tagName==='INPUT'){e.preventDefault();const b=$('#pfSave');b&&b.click()}return}
- if(kp){if(/^\d$/.test(e.key))kp.key(e.key);else if(e.key==='Backspace')kp.key('del');else if(e.key==='Enter'){e.preventDefault();kp.key('ok')}else if(kp.addable&&(e.key===','||e.key===' '||e.key==='+')){e.preventDefault();kp.key('add')}else if(kp.negable&&(e.key==='-'||e.key==='+')){e.preventDefault();kp.key('neg')}return}
+ if(kp){if(/^\d$/.test(e.key))kp.key(e.key);else if(e.key==='Backspace')kp.key('del');else if(e.key==='Enter'){e.preventDefault();kp.key('ok')}else if(kp.addable&&(e.key===','||e.key===' '||e.key==='+')){e.preventDefault();kp.key('add')}else if(kp.negable&&(e.key==='-'||e.key==='+')){e.preventDefault();kp.key(e.key==='-'?'neg':'pos')}return}
  const n=+e.key;if(n>=1&&n<=4){const o=$$('.screen.on .opt')[n-1];if(o)o.click()}});
 
 /* ---------- navegación y modal ---------- */
@@ -1821,10 +1824,10 @@ function genComposite(max,min=12){for(let t=0;t<300;t++){const n=ri(min,max);if(
 
 /* teclado numérico propio (sirve igual en móvil y ordenador) */
 function numpad(box,opt){const st={v:'',items:[],addable:!!opt.list,negable:!!opt.neg,neg:false};
- box.innerHTML=`<div class="np">${opt.list?'<div class="npchips"></div>':''}<div class="kpd npd">&nbsp;</div><div class="kpg">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}${opt.neg?'<button class="sgn" data-k="neg" aria-label="Cambiar signo">+ / −</button><button data-k="0">0</button><button class="del" data-k="del">Borrar</button>':`<button class="del" data-k="del">Borrar</button><button data-k="0">0</button>`}${opt.neg?'':opt.list?'<button class="add" data-k="add">Añadir</button>':'<button class="ok" data-k="ok">OK</button>'}</div>${opt.list?'<button class="btn npok" data-k="ok">Comprobar</button>':opt.neg?'<button class="btn npok" data-k="ok">OK</button>':''}</div>`;
+ box.innerHTML=`<div class="np">${opt.list?'<div class="npchips"></div>':''}<div class="kpd npd">&nbsp;</div><div class="kpg">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}${opt.neg?'<button class="sgn sgplus on" data-k="pos" aria-label="Positivo">+</button><button data-k="0">0</button><button class="sgn sgminus" data-k="neg" aria-label="Negativo">−</button><button class="del wide" data-k="del">Borrar</button>':`<button class="del" data-k="del">Borrar</button><button data-k="0">0</button>`}${opt.neg?'':opt.list?'<button class="add" data-k="add">Añadir</button>':'<button class="ok" data-k="ok">OK</button>'}</div>${opt.list?'<button class="btn npok" data-k="ok">Comprobar</button>':opt.neg?'<button class="btn npok" data-k="ok">OK</button>':''}</div>`;
  const d=box.querySelector('.npd'),ch=box.querySelector('.npchips');
- const draw=()=>{d.innerHTML=(st.neg?'−':'')+st.v||'&nbsp;';if(ch){ch.innerHTML=st.items.length?st.items.map((x,i)=>`<button data-i="${i}" aria-label="Quitar ${x}">${x}<span aria-hidden="true">×</span></button>`).join(''):'<span class="muted">Escribe un número y pulsa Añadir</span>';ch.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(st.lock)return;st.items.splice(+b.dataset.i,1);draw()})}};
- st.key=k=>{if(st.lock)return;if(k==='neg'){if(opt.neg)st.neg=!st.neg}else if(k==='del'){if(st.v==='')st.neg=false;st.v=st.v.slice(0,-1)}
+ const draw=()=>{d.innerHTML=(st.neg?'−':'')+st.v||'&nbsp;';if(opt.neg){box.querySelector('.sgn.sgplus').classList.toggle('on',!st.neg);box.querySelector('.sgn.sgminus').classList.toggle('on',st.neg)}if(ch){ch.innerHTML=st.items.length?st.items.map((x,i)=>`<button data-i="${i}" aria-label="Quitar ${x}">${x}<span aria-hidden="true">×</span></button>`).join(''):'<span class="muted">Escribe un número y pulsa Añadir</span>';ch.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(st.lock)return;st.items.splice(+b.dataset.i,1);draw()})}};
+ st.key=k=>{if(st.lock)return;if(k==='neg'||k==='pos'){if(opt.neg)st.neg=k==='neg'}else if(k==='del'){if(st.v==='')st.neg=false;st.v=st.v.slice(0,-1)}
   else if(k==='add'){if(opt.list&&st.v!==''){const n=+st.v;if(!st.items.includes(n))st.items.push(n);st.v=''}}
   else if(k==='ok'){if(opt.list){if(st.v!==''){const n=+st.v;if(!st.items.includes(n))st.items.push(n);st.v=''}if(!st.items.length)return;draw();st.lock=true;opt.onSubmit(st.items.slice())}else{if(st.v==='')return;st.lock=true;opt.onSubmit(st.neg?-st.v:+st.v)}return}
   else if(/^\d$/.test(k)&&st.v.length<4)st.v=(st.v==='0'?'':st.v)+k;draw()};
@@ -2123,7 +2126,7 @@ function zrStart(){show('zrecta');const R=ZLVc().r;
    return{kind:'yn',skill:'ord',labels:['&lt;','=','&gt;'],ans,html:`Elige el signo<div class="zcmp">${zf(a)} <span>?</span> ${zf(b)}</div>`,
     check:i=>({ok:i===ans,msg:`¡Bien! ${zf(a)} ${['&lt;','=','&gt;'][ans]} ${zf(b)}`,final:`Era ${zf(a)} <b>${['&lt;','=','&gt;'][ans]}</b> ${zf(b)}: es mayor el que está más a la derecha.`}),help:()=>`<div class="expl">${zLine(m,M,{pts:[[a,'#2563eb',zf(a)],[b,'#e0457b',zf(b)]]})}</div>`}}
   if(t===2){const a=znz(R);return{kind:'int',skill:'abs',html:`<em>|${zf(a)}|</em> = ?<small>Valor absoluto: la distancia al 0, siempre sin signo negativo</small>`,check:v=>v===Math.abs(a)?{ok:true,msg:`¡Correcto! |${zf(a)}| = ${Math.abs(a)}`}:{ok:false,msg:v<0?'El valor absoluto nunca es negativo.':'No es correcto.',final:`|${zf(a)}| = <b>${Math.abs(a)}</b>`},help:()=>`<div class="expl"><p>${zf(a)} está a ${Math.abs(a)} pasos del 0.</p></div>`}}
-  if(t===3){const a=znz(R);return{kind:'int',skill:'abs',html:`El <b>opuesto</b> de <em>${zf(a)}</em> es…<small>Usa la tecla + / − para el signo</small>`,check:v=>v===-a?{ok:true,msg:`¡Eso es! El opuesto de ${zf(a)} es ${zf(-a)}`}:{ok:false,msg:zWrong(v,-a),final:`El opuesto de ${zf(a)} es <b>${zf(-a)}</b>: misma distancia al 0, al otro lado.`},help:()=>`<div class="expl">${zLine(...zRange(a,-a),{pts:[[a,'#2563eb',zf(a)],[-a,'#e0457b','?']]})}</div>`}}
+  if(t===3){const a=znz(R);return{kind:'int',skill:'abs',html:`El <b>opuesto</b> de <em>${zf(a)}</em> es…<small>Para el signo, usa los botones + y −</small>`,check:v=>v===-a?{ok:true,msg:`¡Eso es! El opuesto de ${zf(a)} es ${zf(-a)}`}:{ok:false,msg:zWrong(v,-a),final:`El opuesto de ${zf(a)} es <b>${zf(-a)}</b>: misma distancia al 0, al otro lado.`},help:()=>`<div class="expl">${zLine(...zRange(a,-a),{pts:[[a,'#2563eb',zf(a)],[-a,'#e0457b','?']]})}</div>`}}
   const big=Math.random()<.5,s=new Set();while(s.size<4)s.add(znz(R));const v=[...s],r=big?Math.max(...v):Math.min(...v),srt=[...v].sort((x,y)=>x-y);
   return{kind:'int',skill:'ord',html:`Escribe el número <b>${big?'mayor':'menor'}</b><div class="zcmp sm">${v.map(zf).join(' &nbsp; ')}</div>`,check:x=>x===r?{ok:true,msg:`¡Bien! Ordenados: ${srt.map(zf).join(' &lt; ')}`}:{ok:false,msg:v.includes(x)?'Ese no es. Piensa en la recta: más a la derecha es mayor.':zWrong(x,r),final:`Ordenados: ${srt.map(zf).join(' &lt; ')}. El ${big?'mayor':'menor'} es <b>${zf(r)}</b>.`},help:()=>`<div class="expl">${zLine(...zRange(...v),{pts:v.map(x=>[x,'#2563eb',zf(x)])})}</div>`}},
   end:S=>zEnd(S,'z_recta',zrStart,'¡Todas bien!')})}
@@ -2158,7 +2161,7 @@ const ZPROBS=[
  ()=>{const a=-ri(2,8),b=ri(3,9),c=ri(2,9),r=a+b-c;return{t:`El lunes el termómetro marcaba <b>${zf(a)} °C</b>. El martes subió <b>${b}</b> grados y el miércoles bajó <b>${c}</b>. ¿Qué temperatura marcaba el miércoles?`,o:`${zf(a)} + ${b} − ${c} = ${zf(r)}`,r,u:'°C'}},
  ()=>{const s=ri(10,30),g=ri(3,8),w=ri(3,6),r=s-g*w;return{t:`Lucas tiene <b>${s} €</b> y gasta <b>${g} €</b> cada semana durante <b>${w}</b> semanas sin ingresar nada. ¿Cuánto dinero le queda? (Negativo si debe.)`,o:`${s} − ${g} · ${w} = ${s} − ${g*w} = ${zf(r)}`,r,u:'€'}},
  ()=>{const p=ri(1,4),m=ri(2,5),r=p-2*m;return{t:`Un ascensor está en la planta <b>${p}</b>. Baja <b>${m}</b> plantas, sube <b>${m}</b> y vuelve a bajar <b>${2*m}</b>. ¿En qué planta termina?`,o:`${p} − ${m} + ${m} − ${2*m} = ${zf(r)}`,r,u:''}}];
-function zpStart(){show('zprob');qGame({pre:'zp',n:6,rec:zRec,gen:()=>{const P=ZPROBS[ri(0,ZPROBS.length-1)]();return{kind:'int',skill:'pro',html:`<p class="probt">${P.t}</p><small>Escribe solo el número${P.u?` (en ${P.u})`:''}. Usa + / − si es negativo.</small>`,
+function zpStart(){show('zprob');qGame({pre:'zp',n:6,rec:zRec,gen:()=>{const P=ZPROBS[ri(0,ZPROBS.length-1)]();return{kind:'int',skill:'pro',html:`<p class="probt">${P.t}</p><small>Escribe solo el número${P.u?` (en ${P.u})`:''}. Si es negativo, pulsa −.</small>`,
  check:v=>v===P.r?{ok:true,msg:`¡Correcto! ${P.o}`}:{ok:false,msg:zWrong(v,P.r),final:`La operación es ${P.o}`},help:()=>`<div class="expl"><p>Piensa qué significa cada número: subir, ganar o estar sobre el nivel del mar es <b>positivo</b>; bajar, gastar, deber o estar bajo cero es <b>negativo</b>.</p></div>`}},end:S=>zEnd(S,'z_prob',zpStart,'¡Problemas resueltos!')})}
 
 /* ---------- contrarreloj ---------- */
