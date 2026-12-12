@@ -299,6 +299,23 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-o
 .res .ztab span{background:var(--card)}
 .zsteps{font-family:"Baloo 2",system-ui,sans-serif;font-weight:700;font-size:21px;line-height:1.5}
 .zord{font-size:18px;line-height:1.7;margin:4px 0 10px}
+.ltx{display:flex;gap:10px;max-width:460px;margin:6px auto 0;flex-wrap:wrap}
+.ltin{flex:1 1 220px;min-width:0;font:800 26px "Baloo 2",system-ui,sans-serif;padding:10px 14px;border-radius:16px;border:3px solid var(--line,#cfd6ee);background:var(--card);color:var(--ink);text-align:center}
+.ltin:focus{outline:none;border-color:var(--blue)}.ltin.good{border-color:var(--green);background:light-dark(#e3f8ec,#123a26)}.ltin.bad{border-color:var(--red);background:light-dark(#ffe7e7,#3d1616)}
+.ltx .btn{flex:1 1 140px}
+.ltap{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.ltap button{min-height:48px;padding:6px 14px;border-radius:14px;background:var(--soft);color:var(--ink);font:800 22px "Baloo 2",system-ui,sans-serif;box-shadow:0 4px 0 light-dark(#cfd6ee,#0d1230)}
+.ltap.lfr button{font-size:21px;padding:6px 10px}
+.ltap.lsyl button{min-width:70px;font-size:28px}
+.ltap.lcut{flex-direction:column;align-items:center}
+.ltap.lcut button{display:flex;flex-direction:column;align-items:flex-start;min-width:min(260px,100%);border-left:6px solid light-dark(#cfd6ee,#2a3160);line-height:1.2;padding:10px 18px}
+.ltap button.good{background:var(--green);color:#fff}.ltap button.bad{background:var(--red);color:#fff}
+.lgap{color:var(--pink);padding:0 2px;border-bottom:3px solid var(--pink)}
+.prompt em.lwd{letter-spacing:1px}
+.lcam{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:clamp(24px,5.5vw,32px);margin-top:6px;color:var(--pink)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.lgrid>div{background:var(--soft);border-radius:14px;padding:10px 12px;line-height:1.45}
+.lgtabs{flex-wrap:wrap}
 .mq{max-width:640px;margin:0 auto}
 .fzb{display:block;margin:4px auto 12px}.fzb[hidden]{display:none}
 .fzbox{background:var(--soft);border-radius:18px;padding:12px;margin-bottom:12px}
@@ -854,6 +871,33 @@ button,.tile{touch-action:manipulation}
   <div class="card"><div class="mast" id="zgList"></div><div class="mbtns" style="justify-content:flex-start"><button class="btn ghost" id="zReset">Borrar progreso de números enteros</button></div></div>
 </div></section>
 
+<!-- LENGUA -->
+<section class="screen" id="s-lengua">
+  <div class="band" style="background:#b4235a"><div class="in">
+    <div class="bandtop"><button class="back" data-portal aria-label="Volver al inicio">←<span class="hidem"> Inicio</span></button><h1>Lengua</h1></div>
+    <div class="lvlinfo">Sustantivos y adjetivos · diminutivos y aumentativos · g, gu, gü · el guion · campo semántico · agudas, llanas y esdrújulas</div>
+  </div></div>
+  <div class="wrap" style="padding-top:18px"><h2 class="secttl">¿A qué jugamos?</h2><div class="modes" id="lgModes"></div></div>
+</section>
+<section class="screen" id="s-llearn"><div class="wrap">
+  <div class="bar"><button class="back" data-lengua>← Lengua</button><h2>Aprende</h2></div>
+  <div class="card"><div class="seg lgtabs" id="llTabs"></div><div id="llBody" class="mlbody"></div></div>
+</div></section>
+<section class="screen" id="s-lplay"><div class="wrap">
+  <div class="bar"><button class="back" data-lengua>← Lengua</button><h2 id="lpTitle"></h2><span class="sp"></span><span class="stat" id="lpCount"></span></div>
+  <div class="card qbox mq"><div class="prompt" id="lpQ"></div><div id="lpA"></div><div class="fb" id="lpFb" aria-live="polite"></div>
+    <div class="mbtns" style="margin-top:6px"><button class="btn ghost" id="lpHelp">Ayuda</button><button class="btn" id="lpNext" hidden>Siguiente →</button></div><div id="lpEx"></div></div>
+</div></section>
+<section class="screen" id="s-lclock"><div class="wrap">
+  <div class="bar"><button class="back" data-lengua>← Lengua</button><h2>Repaso rápido</h2><span class="sp"></span><span class="stat">Puntos <span id="lkScore">0</span></span><span class="stat"><span id="lkSec">60</span> s</span></div>
+  <div class="tbar"><div id="lkBar" style="width:100%"></div></div>
+  <div class="card qbox mq" style="position:relative"><div class="prompt" id="lkQ"></div><div id="lkA"></div><div class="fb" id="lkFb"></div><div class="cd" id="lkCd"></div></div>
+</div></section>
+<section class="screen" id="s-lprog"><div class="wrap">
+  <div class="bar"><button class="back" data-lengua>← Lengua</button><h2 id="lgTitle">Mi progreso</h2></div>
+  <div class="card"><div class="mast" id="lgList"></div><div class="mbtns" style="justify-content:flex-start"><button class="btn ghost" id="lgReset">Borrar progreso de lengua</button></div></div>
+</div></section>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card" id="modalC"></div></div>
 
 <script>
@@ -871,7 +915,7 @@ const COL=['#ff5a4e','#ffb400','#1fae66','#2b6bff','#a855f7','#ff4f8b','#00b8d9'
 const TIPS={1:'Cualquier número por 1 se queda igual.',2:'Por 2 es el doble: suma el número consigo mismo. 2 × 7 = 7 + 7.',3:'Por 3: el doble y una vez más. 3 × 6 = 12 + 6.',4:'Por 4: el doble del doble. 4 × 6 → 12 → 24.',5:'Por 5 siempre acaba en 0 o en 5. Es la mitad de por 10: 5 × 8 = 80 ÷ 2.',6:'Por 6: haz por 5 y suma el número otra vez. 6 × 7 = 35 + 7.',7:'Por 7: junta por 5 y por 2. 7 × 8 = 40 + 16.',8:'Por 8: doble, doble y doble. 8 × 3 → 6 → 12 → 24.',9:'Por 9: haz por 10 y quita el número. 9 × 7 = 70 − 7. ¡Sus cifras suman 9!',10:'Por 10: pon un cero detrás. 10 × 6 = 60.',11:'Por 11 (hasta el 9) repite la cifra: 11 × 4 = 44.',12:'Por 12: haz por 10 y suma el doble. 12 × 6 = 60 + 12.'};
 const DEF={tables:[2,5,10],max:10,qtype:'result',answer:'options',speed:'normal',count:10,sound:true,hints:true,shape:'apple'};
 let cfg={...DEF},stats={},stars=0,best={};
-function loadProfile(){cfg=Object.assign({...DEF},LS.get('cfg',{}));stats=LS.get('stats',{});stars=RAW.get('apr_p'+pid+'_stars',0);best=LS.get('best',{});if(RAW.get('apr_p'+pid+'_stars_tablas',null)===null)RAW.set('apr_p'+pid+'_stars_tablas',stars);euLoad();bLoad();sLoad();mLoad();zLoad();drawWho()}
+function loadProfile(){cfg=Object.assign({...DEF},LS.get('cfg',{}));stats=LS.get('stats',{});stars=RAW.get('apr_p'+pid+'_stars',0);best=LS.get('best',{});if(RAW.get('apr_p'+pid+'_stars_tablas',null)===null)RAW.set('apr_p'+pid+'_stars_tablas',stars);euLoad();bLoad();sLoad();mLoad();zLoad();lgLoad();drawWho()}
 function drawWho(){const p=cur();$('#who').innerHTML=p?`${avatar(p)}<span class="nm">${esc(p.name)}</span>`:'';$('#starN').textContent=stars}
 let G=0, raf=0;
 const saveCfg=()=>{cfg.tables=cfg.tables.filter(n=>n<=cfg.max);LS.set('cfg',cfg)};
@@ -936,7 +980,7 @@ function answerUI(box,q,cb){kp=null;box.dataset.lock='';
  const me=kp;box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>me.key(b.dataset.k))}
 document.addEventListener('keydown',e=>{if($('#modal').classList.contains('on')){if(e.key==='Enter'&&document.activeElement&&document.activeElement.tagName==='INPUT'){e.preventDefault();const b=$('#pfSave');b&&b.click()}return}
  if(kp){if(/^\d$/.test(e.key))kp.key(e.key);else if(e.key==='Backspace')kp.key('del');else if(e.key==='Enter'){e.preventDefault();kp.key('ok')}else if(kp.addable&&(e.key===','||e.key===' '||e.key==='+')){e.preventDefault();kp.key('add')}else if(kp.negable&&(e.key==='-'||e.key==='+')){e.preventDefault();kp.key(e.key==='-'?'neg':'pos')}return}
- const n=+e.key;if(n>=1&&n<=4){const o=$$('.screen.on .opt')[n-1];if(o)o.click()}});
+ if(document.activeElement&&document.activeElement.tagName==='INPUT')return;const n=+e.key;if(n>=1&&n<=4){const o=$$('.screen.on .opt')[n-1];if(o)o.click()}});
 
 /* ---------- navegación y modal ---------- */
 function show(id){mapRefresh=null;G++;cancelAnimationFrame(raf);kp=null;$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));window.scrollTo(0,0)}
@@ -1368,7 +1412,8 @@ const RANKMODS=[
  {id:'cuerpo',n:'Huesos y músculos',pct:id=>bPctOf(RAW.get('apr_p'+id+'_cuerpo_stats',{}))},
  {id:'espana',n:'Comunidades',pct:id=>sPctOf(RAW.get('apr_p'+id+'_espana_stats',{}))},
  {id:'mates',n:'MCD y mcm',pct:id=>mPctOf(RAW.get('apr_p'+id+'_mates_stats',{}))},
- {id:'enteros',n:'Enteros',pct:id=>zPctOf(RAW.get('apr_p'+id+'_enteros_stats',{}))}];
+ {id:'enteros',n:'Enteros',pct:id=>zPctOf(RAW.get('apr_p'+id+'_enteros_stats',{}))},
+ {id:'lengua',n:'Lengua',pct:id=>lgPctOf(RAW.get('apr_p'+id+'_lengua_stats',{}))}];
 let lbMod='tablas';
 function rankStart(){show('rank');rankRender()}
 function rankRender(){$('#lbTabs').innerHTML=RANKMODS.map(m=>`<button class="${m.id===lbMod?'on':''}" data-m="${m.id}">${m.n}</button>`).join('');
@@ -1895,13 +1940,13 @@ function qGame(G0){const S=Object.assign({t0:performance.now(),t:G,i:0,ok:0},G0)
  const fb=$('#'+pre+'Fb'),nx=$('#'+pre+'Next'),hb=$('#'+pre+'Help'),ex=$('#'+pre+'Ex');
  function next(){if(S.t!==G)return;if(S.i>=S.n)return S.end(S);const q=S.gen(S);S.q=q;S.tries=0;S.helped=false;
   $('#'+pre+'Count').textContent=`${S.i+1} de ${S.n}`;$('#'+pre+'Q').innerHTML=q.html;fb.textContent='';fb.className='fb';ex.innerHTML='';nx.hidden=true;if(hb)hb.hidden=!q.help;
-  const A=$('#'+pre+'A');if(q.kind==='yn')yesNo(A,q.labels,(i,b)=>answer(i,b));else S.np=numpad(A,{list:q.kind==='list',neg:q.kind==='int',onSubmit:v=>answer(v)})}
+  const A=$('#'+pre+'A');if(q.kind==='yn'){S.np=null;yesNo(A,q.labels,(i,b)=>answer(i,b))}else if(q.ui)S.np=q.ui(A,(v,b)=>answer(v,b));else S.np=numpad(A,{list:q.kind==='list',neg:q.kind==='int',onSubmit:v=>answer(v)})}
  function answer(v,btn){if(S.t!==G)return;const r=S.q.check(v);
   if(r.ok){if(btn)btn.classList.add('good');if(S.tries===0&&!S.helped)(S.rec||mRec)(S.q.skill,true);S.ok+=S.tries===0&&!S.helped?1:0;S.i++;beep('ok');fb.className='fb good';fb.innerHTML=r.msg||'¡Correcto!';if(S.np)S.np.mark('good');kp=null;
    if(r.show)ex.innerHTML=r.show;setTimeout(()=>{if(S.t===G&&S.q&&S.i>0)next()},r.show?2600:1300);S.q.done=true;return}
   S.tries++;beep('ko');if(btn)btn.classList.add('bad');
-  if(S.q.kind!=='yn'&&S.tries<2){fb.className='fb bad';fb.innerHTML=(r.msg||'No es correcto.')+' ¡Prueba otra vez!';S.np.mark('bad');setTimeout(()=>{if(S.t===G)S.np.unlock()},600);return}
-  (S.rec||mRec)(S.q.skill,false);S.i++;fb.className='fb bad';fb.innerHTML=r.final||r.msg;if(S.np)S.np.mark('bad');kp=null;if(S.q.kind==='yn')$$('#'+pre+'A .opt').forEach((o,i)=>{if(i===S.q.ans)o.classList.add('good')});
+  if(S.q.kind!=='yn'&&!S.q.once&&S.tries<2){fb.className='fb bad';fb.innerHTML=(r.msg||'No es correcto.')+' ¡Prueba otra vez!';S.np.mark('bad');setTimeout(()=>{if(S.t===G)S.np.unlock()},600);return}
+  (S.rec||mRec)(S.q.skill,false);S.i++;fb.className='fb bad';fb.innerHTML=r.final||r.msg;if(S.np)S.np.mark('bad');kp=null;if(S.q.kind==='yn')$$('#'+pre+'A .opt').forEach((o,i)=>{if(i===S.q.ans)o.classList.add('good')});if(S.q.reveal)S.q.reveal($('#'+pre+'A'));
   ex.innerHTML=S.q.help?S.q.help():'';nx.hidden=false;nx.focus()}
  nx.onclick=()=>next();if(hb)hb.onclick=()=>{if(!S.q||!S.q.help)return;S.helped=true;ex.innerHTML=S.q.help();hb.hidden=true};
  next();return S}
@@ -2179,6 +2224,157 @@ function zgStart(){show('zprog');const p=cur();$('#zgTitle').textContent=p?`Núm
   `<p class="muted" style="margin:10px 0 0">Cada parte se domina con 5 aciertos seguidos a la primera. Un fallo vuelve a empezar la cuenta.</p>`}
 $('#zReset').onclick=()=>modal('<h2>¿Borrar números enteros?</h2><p>Se borra el progreso y las estrellas de este módulo para este jugador.</p>',[{t:'Sí, borrar',f:()=>{zst={};ZS.set('stats',zst);stars-=modStars(pid,'enteros');RAW.set('apr_p'+pid+'_stars_enteros',0);RAW.set('apr_p'+pid+'_stars',stars);$('#starN').textContent=stars;zgStart()}},{t:'Cancelar',c:'ghost'}]);
 
+/* ================= MÓDULO: LENGUA ================= */
+const LGS={get:(k,d)=>RAW.get('apr_p'+pid+'_lengua_'+k,d),set:(k,v)=>RAW.set('apr_p'+pid+'_lengua_'+k,v)};
+let lgst={};
+function lgLoad(){lgst=LGS.get('stats',{})}
+const LGSK=[{k:'sus',n:'Sustantivos'},{k:'adj',n:'Adjetivos'},{k:'dim',n:'Diminutivos y aumentativos'},{k:'g',n:'ga, gue, güe…'},{k:'gui',n:'Sílabas y guion'},{k:'cam',n:'Campo semántico'},{k:'ac',n:'Agudas, llanas y esdrújulas'}];
+function lgRec(k,good){const s=lgst[k]||[0,0,0];s[good?0:1]++;s[2]=good?s[2]+1:0;lgst[k]=s;LGS.set('stats',lgst)}
+const lgPctOf=S=>Math.round(LGSK.reduce((a,s)=>a+Math.min((S[s.k]||[0,0,0])[2],5)/5,0)/LGSK.length*100);
+const lgPick=a=>a[Math.floor(Math.random()*a.length)];
+const lgShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* compara sin tener en cuenta mayúsculas ni tildes, pero sí la diéresis y la ñ */
+const lgN=t=>t.trim().toLowerCase().normalize('NFD').replace(/[̀́]/g,'').normalize('NFC').replace(/\s+/g,' ');
+const lgNoT=t=>t.normalize('NFD').replace(/́/g,'').normalize('NFC');
+const LGV='aeiouáéíóúü';
+
+/* widgets de respuesta */
+function lgText(A,cb,ph){A.innerHTML=`<form class="ltx" autocomplete="off"><input class="ltin" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${ph||'Escribe aquí'}" aria-label="Tu respuesta"><button class="btn">Comprobar</button></form>`;
+ const f=A.querySelector('form'),i=A.querySelector('input');let lock=false;kp=null;
+ f.onsubmit=e=>{e.preventDefault();if(lock||!i.value.trim())return;lock=true;cb(i.value)};setTimeout(()=>{try{i.focus({preventScroll:true})}catch(e){}},60);
+ return{mark:c=>{i.classList.remove('good','bad');i.classList.add(c)},unlock:()=>{lock=false;i.classList.remove('bad');i.focus();i.select()}}}
+function lgTap(A,items,cb,cls){A.innerHTML=`<div class="ltap ${cls||''}">${items.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div>`;let lock=false;
+ A.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(lock)return;lock=true;cb(+b.dataset.i,b)});return{mark(){},unlock(){lock=false}}}
+const lgReveal=good=>A=>A.querySelectorAll('[data-i]').forEach(b=>{if(good(+b.dataset.i))b.classList.add('good')});
+const lgOpt=(skill,html,labels,ans,okMsg,why,extra)=>Object.assign({kind:'yn',skill,html,labels,ans,check:i=>({ok:i===ans,msg:'¡Correcto! '+(okMsg||''),final:`Era <b>${labels[ans]}</b>. ${why||''}`})},extra||{});
+
+/* ---------- datos ---------- */
+const LG_PROP=['Madrid','Lucía','España','Ebro','Pirineos','Marte','Atlántico','Pedro','Toledo','Sevilla','Andalucía','Júpiter','Teide','Carmen'];
+const LG_COM=['ciudad','niña','país','río','montaña','planeta','océano','perro','libro','mesa','profesor','calle','pueblo','gato'];
+const LG_COL=[['oveja','ovejas','rebaño'],['abeja','abejas','enjambre'],['árbol','árboles','bosque'],['pez','peces','banco','cardumen'],['lobo','lobos','manada'],['soldado','soldados','ejército'],['jugador','jugadores','equipo'],['músico','músicos','orquesta','banda'],['estrella','estrellas','constelación'],['isla','islas','archipiélago'],['barco','barcos','flota'],['alumno','alumnos','alumnado'],['perro','perros','jauría'],['pájaro','pájaros','bandada'],['uva','uvas','racimo'],['pino','pinos','pinar'],['olivo','olivos','olivar'],['profesor','profesores','profesorado'],['diente','dientes','dentadura'],['cantante','cantantes','coro']];
+const LG_ANI=['perro','niña','médico','gato','profesora','caballo','abuelo','pájaro','delfín','hormiga','bombero','tortuga'];
+const LG_INA=['mesa','lápiz','montaña','nube','libro','río','silla','coche','ventana','piedra','reloj','mochila'];
+const LG_SUSW=['mesa','alegría','perro','ciudad','libro','amigo','ventana','tren','cuaderno','playa'],LG_ADJW=['alto','feliz','rojo','simpático','rápido','suave','valiente','alegre','pequeño','redondo'];
+/* frases: * sustantivo, + adjetivo */
+const LG_FR=['El perro* negro+ ladra en el jardín*.','Mi abuela* tiene un gato* gordo+.','La niña* lleva una mochila* azul+.','Compramos unas manzanas* rojas+ en el mercado*.','El río* es muy largo+.','Ana* vive en una casa* grande+.','Los alumnos* simpáticos+ ayudan a la profesora*.','Hoy hace un día* soleado+.','El elefante* gris+ bebe agua*.','Mi hermano* tiene los ojos* verdes+.','La sopa* está caliente+.','Pedro* encontró una piedra* brillante+.','Esa película* es divertida+.','El coche* nuevo+ de mi tío* es rápido+.','Las flores* amarillas+ huelen bien.','Un pájaro* pequeño+ canta en la ventana*.'];
+const LG_DIM=[['casa',['casita','casilla','casica'],['casona']],['perro',['perrito','perrillo','perrico'],['perrazo','perrote']],['gato',['gatito','gatillo','gatico'],['gatazo','gatote']],['libro',['librito','librillo'],['librote','librazo']],['coche',['cochecito'],['cochazo']],['zapato',['zapatito'],['zapatón','zapatazo']],['mano',['manita','manito','manecita'],['manaza','manota']],['cabeza',['cabecita','cabecilla'],['cabezón','cabezota']],['nariz',['naricita','naricilla'],['narizota','narizón']],['boca',['boquita','boquilla'],['bocaza','bocota']],['taza',['tacita'],['tazón']],['mesa',['mesita','mesilla'],[]],['flor',['florecita','florecilla'],[]],['pez',['pececito','pececillo'],[]],['árbol',['arbolito','arbolillo'],[]],['pájaro',['pajarito','pajarillo'],[]],['camión',['camioncito'],['camionazo']],['ojo',['ojito','ojillo'],['ojazo','ojote']],['hombre',['hombrecito','hombrecillo'],['hombretón','hombrazo','hombrote']],['cuchara',['cucharita','cucharilla'],['cucharón']]];
+const LG_DAN=[['casita',0],['gatito',0],['mesilla',0],['florecilla',0],['librito',0],['cochecito',0],['perrito',0],['boquita',0],['manita',0],['pajarito',0],['perrazo',1],['librote',1],['zapatón',1],['bocaza',1],['tazón',1],['manaza',1],['cabezón',1],['cochazo',1],['casona',1],['narizota',1],['ratón',2],['cartón',2],['camión',2],['botón',2],['melón',2],['corazón',2],['jabón',2],['martillo',2],['cepillo',2],['colchón',2],['balón',2],['ventana',2]];
+const LG_G=[['_ato','g','gato'],['_orro','g','gorro'],['_usano','g','gusano'],['ami_o','g','amigo'],['_ota','g','gota'],['la_o','g','lago'],['_afas','g','gafas'],['tri_o','g','trigo'],['al_odón','g','algodón'],['man_o','g','mango'],['ju_ar','g','jugar'],
+ ['_itarra','gu','guitarra'],['_erra','gu','guerra'],['_iso','gu','guiso'],['_isante','gu','guisante'],['hormi_ero','gu','hormiguero'],['_irnalda','gu','guirnalda'],['ju_ete','gu','juguete'],['man_era','gu','manguera'],['_epardo','gu','guepardo'],['á_ila','gu','águila'],['jil_ero','gu','jilguero'],['_inda','gu','guinda'],
+ ['pin_ino','gü','pingüino'],['ci_eña','gü','cigüeña'],['para_ero','gü','paragüero'],['ver_enza','gü','vergüenza'],['bilin_e','gü','bilingüe'],['anti_edad','gü','antigüedad'],['pira_ista','gü','piragüista'],['a_ita','gü','agüita'],['lin_ística','gü','lingüística']];
+const LG_SIL=['ca-mi-se-ta','a-mi-go','o-re-ja','e-ne-ro','te-lé-fo-no','pe-lo-ta','ma-ri-po-sa','bi-ci-cle-ta','cho-co-la-te','pá-ja-ro','ven-ta-na','es-cue-la','ca-ba-llo','pe-rro','co-che','ca-rre-te-ra','mon-ta-ña','bu-fan-da','la-pi-ce-ro','mu-se-o','a-ve-ni-da','gui-ta-rra','ar-ma-rio','pa-ra-guas','ma-ña-na','ra-dio','e-le-fan-te','ca-lle','hie-lo','puer-ta','o-ve-ja','a-zu-ca-re-ro'].map(w=>w.split('-'));
+const LG_CAMPOS=[['las frutas',['manzana','pera','plátano','naranja','fresa','uva','melón','cereza']],['los deportes',['fútbol','baloncesto','tenis','natación','balonmano','ciclismo','golf']],['el colegio',['pizarra','lápiz','cuaderno','mochila','recreo','goma','estuche']],['la cocina',['sartén','cazo','horno','cuchara','nevera','olla','tenedor']],['la playa',['ola','arena','toalla','sombrilla','concha','bañador','cubo']],['los transportes',['coche','tren','avión','barco','autobús','bicicleta','moto']],['el cuerpo',['brazo','pierna','cabeza','rodilla','codo','mano','ombligo']],['los animales de granja',['vaca','cerdo','gallina','oveja','caballo','pato','conejo']],['la ropa',['camisa','pantalón','falda','abrigo','calcetín','bufanda','gorro']],['la música',['guitarra','piano','flauta','tambor','violín','trompeta','canción']]];
+const LG_AC=[['ca-fé',1],['ra-tón',1],['sa-lir',1],['re-loj',1],['pa-pel',1],['can-ción',1],['a-zul',1],['so-fá',1],['ca-mión',1],['com-pás',1],['co-lor',1],['ver-dad',1],['jar-dín',1],['a-vión',1],['a-quí',1],['ba-lón',1],
+ ['ár-bol',0],['ca-sa',0],['me-sa',0],['lá-piz',0],['fá-cil',0],['ma-le-ta',1],['di-fí-cil',1],['a-zú-car',1],['cés-ped',0],['mó-vil',0],['ven-ta-na',1],['pe-lo-ta',1],['es-cue-la',1],['li-bro',0],['di-bu-jo',1],['cár-cel',0],
+ ['pá-ja-ro',0],['mú-si-ca',0],['plá-ta-no',0],['mé-di-co',0],['te-lé-fo-no',1],['brú-ju-la',0],['sá-ba-do',0],['lám-pa-ra',0],['nú-me-ro',0],['mur-cié-la-go',1],['cá-ma-ra',0],['ma-te-má-ti-cas',2]].map(([w,t])=>({s:w.split('-'),t}));
+const LG_ACN=['aguda','llana','esdrújula'];
+const lgAcType=x=>{const f=x.s.length-1-x.t;return f>=2?2:f};
+const lgTilde=x=>{const ty=lgAcType(x),w=lgNoT(x.s.join('')),end=/[nsaeiou]$/.test(w);return ty===2||(ty===0&&end)||(ty===1&&!end)};
+const lgAcWhy=x=>{const ty=lgAcType(x),w=lgNoT(x.s.join('')),l=w.slice(-1);return ty===2?'Las esdrújulas llevan tilde <b>siempre</b>.':ty===0?`Las agudas llevan tilde si terminan en <b>n, s o vocal</b>. ${w} termina en «${l}».`:`Las llanas llevan tilde si <b>no</b> terminan en n, s o vocal. ${w} termina en «${l}».`};
+
+/* ---------- generadores de preguntas ---------- */
+function lgQSus(){const t=Math.random();
+ if(t<.2){const p=Math.random()<.5,w=p?lgPick(LG_PROP):lgPick(LG_COM);return lgOpt('sus',`¿<em>${w}</em> es un sustantivo común o propio?`,['Común','Propio'],p?1:0,'',p?'Los propios nombran a una persona, lugar o cosa concreta y se escriben con mayúscula.':'Los comunes nombran cualquier cosa de su clase y van en minúscula.')}
+ if(t<.38){const c=lgPick(LG_COL),col=Math.random()<.5,w=col?c[2]:c[0];return lgOpt('sus',`¿<em>${w}</em> es un sustantivo individual o colectivo?`,['Individual','Colectivo'],col?1:0,'',col?`«${w}» nombra un conjunto de ${c[1]} aunque esté en singular.`:`«${w}» nombra un solo ser u objeto.`)}
+ if(t<.55){const c=lgPick(LG_COL),ok=c.slice(2);return{kind:'text',skill:'sus',html:`¿Cómo se llama un conjunto de <em>${c[1]}</em>?<small>Escribe el sustantivo colectivo</small>`,ui:(A,cb)=>lgText(A,cb),
+  check:v=>ok.some(o=>lgN(o)===lgN(v))?{ok:true,msg:`¡Muy bien! Un conjunto de ${c[1]} es un <b>${ok.find(o=>lgN(o)===lgN(v))}</b>.`}:{ok:false,msg:'No es esa palabra.',final:`Un conjunto de ${c[1]} es un <b>${ok.join('</b> o <b>')}</b>.`}}}
+ if(t<.72){const a=Math.random()<.5,w=a?lgPick(LG_ANI):lgPick(LG_INA);return lgOpt('sus',`¿<em>${w}</em> es un sustantivo animado o inanimado?`,['Animado','Inanimado'],a?0:1,'',a?'Los animados nombran personas y animales.':'Los inanimados nombran cosas y lugares.')}
+ if(t<.84){const a=Math.random()<.5,w=a?lgPick(LG_ADJW):lgPick(LG_SUSW);return lgOpt('adj',`¿<em>${w}</em> es un sustantivo o un adjetivo?`,['Sustantivo','Adjetivo'],a?1:0,'',a?`«${w}» dice cómo es algo: es un adjetivo.`:`«${w}» nombra algo: es un sustantivo.`)}
+ const f=lgPick(LG_FR),tk=f.split(' ').map(x=>({w:x.replace(/[*+]/g,''),m:x.includes('*')?'s':x.includes('+')?'a':''})),adj=Math.random()<.55,want=adj?'a':'s',n=tk.filter(x=>x.m===want).length;
+ return{kind:'tap',once:true,skill:adj?'adj':'sus',html:`Toca ${adj?(n>1?'un adjetivo':'el adjetivo'):(n>1?'un sustantivo':'el sustantivo')}<small>${adj?'El adjetivo dice cómo es el sustantivo':'El sustantivo nombra personas, animales, cosas o lugares'}</small>`,
+  ui:(A,cb)=>lgTap(A,tk.map(x=>x.w),cb,'lfr'),check:i=>tk[i].m===want?{ok:true,msg:`¡Eso es! «${tk[i].w.replace(/[.,]/g,'')}» es ${adj?'un adjetivo':'un sustantivo'}.`}:{ok:false,final:`«${tk[i].w.replace(/[.,]/g,'')}» no es ${adj?'un adjetivo':'un sustantivo'}. Te marco ${n>1?'los correctos':'el correcto'}.`},reveal:lgReveal(i=>tk[i].m===want)}}
+function lgQDim(){if(Math.random()<.45){const[w,a]=lgPick(LG_DAN);return lgOpt('dim',`¿<em>${w}</em> es…`,['Diminutivo','Aumentativo','Ninguno'],a,'',a===2?`Aunque termine parecido, «${w}» es una palabra por sí misma: no viene de hacer algo más grande o más pequeño.`:a===0?'Los diminutivos (-ito, -illo, -ico…) indican tamaño pequeño o cariño.':'Los aumentativos (-ón, -azo, -ote…) indican tamaño grande.')}
+ const cand=LG_DIM.filter(d=>d[2].length),aum=Math.random()<.45,d=aum?lgPick(cand):lgPick(LG_DIM),ok=aum?d[2]:d[1];
+ return{kind:'text',skill:'dim',html:`Escribe un <b>${aum?'aumentativo':'diminutivo'}</b> de <em>${d[0]}</em><small>${aum?'Terminaciones: ‑ón, ‑ona, ‑azo, ‑aza, ‑ote, ‑ota':'Terminaciones: ‑ito, ‑ita, ‑illo, ‑illa, ‑ico, ‑ica'}</small>`,ui:(A,cb)=>lgText(A,cb),
+  check:v=>ok.some(o=>lgN(o)===lgN(v))?{ok:true,msg:`¡Muy bien! «${ok.find(o=>lgN(o)===lgN(v))}»${ok.length>1?`. También vale: ${ok.filter(o=>lgN(o)!==lgN(v)).join(', ')}`:''}`}:{ok:false,msg:'Esa no es.',final:`Se puede decir: <b>${ok.join(', ')}</b>.`}}}
+function lgQG(){const[b,a,full]=lgPick(LG_G),next=b.split('_')[1][0],why=a==='g'?`Delante de <b>a, o, u</b> se escribe <b>g</b>: ga, go, gu.`:a==='gu'?`Delante de <b>e, i</b> se escribe <b>gu</b> para que suene como en «gato»; la u no suena.`:`Cuando la <b>u</b> suena delante de e o i, se pone diéresis: <b>güe, güi</b>.`;
+ const word=b.replace('_','<span class="lgap">_</span>');
+ if(Math.random()<.6)return lgOpt('g',`Completa: <em class="lwd">${word}</em>`,['g','gu','gü'],['g','gu','gü'].indexOf(a),`Se escribe <b>${full}</b>.`,`Se escribe <b>${full}</b>. ${why}`);
+ return{kind:'text',skill:'g',html:`Escribe la palabra completa: <em class="lwd">${word}</em><small>Elige bien entre g, gu o gü</small>`,ui:(A,cb)=>lgText(A,cb),
+  check:v=>lgN(v)===lgN(full)?{ok:true,msg:`¡Perfecto! ${full}`}:{ok:false,msg:lgN(v).replace('ü','u')===lgN(full).replace('ü','u')?'¡Casi! Fíjate en la diéresis.':'No está bien escrita.',final:`Se escribe <b>${full}</b>. ${why}`}}}
+function lgCuts(s){const w=s.join(''),B=[];let p=0;for(let k=1;k<s.length;k++){p+=s[k-1].length;const L=s.slice(0,k).join(''),R=s.slice(k).join(''),bad=(L.length===1&&LGV.includes(L))||(R.length===1&&LGV.includes(R));B.push({p,ok:!bad})}return{w,B}}
+function lgQGui(){const s=lgPick(LG_SIL.filter(x=>lgCuts(x).B.some(b=>b.ok)));const{w,B}=lgCuts(s);
+ if(Math.random()<.4)return{kind:'text',skill:'gui',html:`Separa en sílabas: <em>${w}</em><small>Escribe un guion entre sílaba y sílaba: ca-sa</small>`,ui:(A,cb)=>lgText(A,cb,'ca-sa'),
+  check:v=>lgN(v).replace(/\s*-\s*/g,'-')===lgN(s.join('-'))?{ok:true,msg:`¡Bien! ${s.join(' - ')} (${s.length} sílabas)`}:{ok:false,msg:'No están bien separadas.',final:`Se separa así: <b>${s.join(' - ')}</b>.`},help:()=>`<div class="expl"><p>Da palmadas al decir la palabra: cada golpe es una sílaba. Las letras <b>ch, ll, rr</b> nunca se separan.</p></div>`};
+ const good=lgPick(B.filter(b=>b.ok)).p,bp=B.map(b=>b.p),bad=[];B.filter(b=>!b.ok).forEach(b=>bad.push(b.p));
+ const inside=[];for(let i=1;i<w.length;i++)if(!bp.includes(i))inside.push(i);const pri=inside.filter(i=>/(rr|ll|ch)/.test(w.slice(i-1,i+1)));
+ const ds=lgShuf([...new Set([...bad.slice(0,1),...lgShuf(pri).slice(0,1),...lgShuf(inside)])]).slice(0,2);const opts=lgShuf([good,...ds]);
+ const show=i=>`<span>${w.slice(0,i)}-</span><span>${w.slice(i)}</span>`;
+ return{kind:'tap',once:true,skill:'gui',html:`La palabra <em>${w}</em> no cabe al final del renglón. ¿Cómo la partes?<small>Sílabas: ${s.join(' - ')}</small>`,ui:(A,cb)=>lgTap(A,opts.map(show),cb,'lcut'),
+  check:i=>{const p=opts[i];if(p===good||B.some(b=>b.p===p&&b.ok))return{ok:true,msg:'¡Correcto! Se parte entre sílabas.'};
+   const why=bp.includes(p)?'Nunca se deja una vocal sola al final o al principio del renglón.':/(rr|ll|ch)/.test(w.slice(p-1,p+1))?`Las letras <b>${w.slice(p-1,p+1)}</b> no se pueden separar.`:'Hay que partir entre dos sílabas, nunca por dentro de una sílaba.';return{ok:false,final:why}},
+  reveal:lgReveal(i=>B.some(b=>b.p===opts[i]&&b.ok))}}
+function lgQCam(){const C=lgShuf(LG_CAMPOS),[name,ws]=C[0],three=lgShuf(ws).slice(0,3);
+ if(Math.random()<.55){const intr=lgPick(C[1][1]),opts=lgShuf([...three,intr]),ans=opts.indexOf(intr);
+  return lgOpt('cam',`¿Qué palabra <b>no</b> pertenece al mismo campo semántico?`,opts,ans,`«${intr}» no es de ${name}: es de ${C[1][0]}.`,`Las demás son palabras de ${name}; «${intr}» es de ${C[1][0]}.`)}
+ const names=lgShuf([name,C[1][0],C[2][0],C[3][0]]),ans=names.indexOf(name);
+ return lgOpt('cam',`¿A qué campo semántico pertenecen?<div class="lcam">${three.join(' · ')}</div>`,names.map(n=>n[0].toUpperCase()+n.slice(1)),ans,'',`Son palabras relacionadas con ${name}.`)}
+function lgQAc(){const x=lgPick(LG_AC),ty=lgAcType(x),w=x.s.join(''),t=Math.random();
+ if(t<.4)return lgOpt('ac',`¿<em>${w}</em> es aguda, llana o esdrújula?<small>Sílabas: ${x.s.join(' - ')}</small>`,['Aguda','Llana','Esdrújula'],ty,`La sílaba tónica es «${x.s[x.t]}».`,`La sílaba que suena más fuerte es «${x.s[x.t]}», ${['la última','la penúltima','la antepenúltima'][ty]}.`);
+ if(t<.7)return{kind:'tap',once:true,skill:'ac',html:`Toca la sílaba que suena más fuerte (la <b>tónica</b>)<small>${w}</small>`,ui:(A,cb)=>lgTap(A,x.s,cb,'lsyl'),
+  check:i=>i===x.t?{ok:true,msg:`¡Eso es! «${x.s[i]}». Es una palabra <b>${LG_ACN[ty]}</b>.`}:{ok:false,final:`La tónica es «${x.s[x.t]}». Es una palabra <b>${LG_ACN[ty]}</b>.`},reveal:lgReveal(i=>i===x.t)};
+ const til=lgTilde(x),bare=lgNoT(w);
+ return lgOpt('ac',`¿Lleva tilde? <em>${bare}</em><small>Suena fuerte la sílaba «${lgNoT(x.s[x.t])}»: es ${LG_ACN[ty]}</small>`,['Sí, lleva tilde','No lleva tilde'],til?0:1,`Se escribe <b>${w}</b>. ${lgAcWhy(x)}`,`Se escribe <b>${w}</b>. ${lgAcWhy(x)}`)}
+const LGGEN={sus:lgQSus,dim:lgQDim,g:lgQG,gui:lgQGui,cam:lgQCam,ac:lgQAc};
+
+/* ---------- menú ---------- */
+const lgIcon=(t1,t2,c)=>`<svg viewBox="0 0 90 90"><rect x="2" y="2" width="86" height="86" rx="20" fill="#fff" opacity=".6"/><text x="45" y="42" text-anchor="middle" font-family="Baloo 2,system-ui" font-weight="800" font-size="${t1.length>6?17:22}" fill="#1b2147">${t1}</text><text x="45" y="70" text-anchor="middle" font-family="Baloo 2,system-ui" font-weight="800" font-size="${t2.length>6?17:22}" fill="${c||'#c0372d'}">${t2}</text></svg>`;
+const LGMODES=[
+ {id:'learn',t:'Aprende',d:'Repasa cada tema con ejemplos.',bg:'#ffc12e',icon:lgIcon('Aa','repaso')},
+ {id:'sus',t:'Sustantivos y adjetivos',d:'Común o propio, individual o colectivo, animado o inanimado. Encuéntralos en frases.',bg:'#8fc8f0',icon:lgIcon('perro','negro','#1d4fd6'),g:'l_sus'},
+ {id:'dim',t:'Diminutivos y aumentativos',d:'Escríbelos y descubre las palabras trampa.',bg:'#b5e39a',icon:lgIcon('casita','casona','#138049'),g:'l_dim'},
+ {id:'g',t:'ga, gue, gui, güe, güi',d:'¿g, gu o gü? Completa y escribe las palabras.',bg:'#c3bdf5',icon:lgIcon('pin_ino','gü','#5b3fd1'),g:'l_g'},
+ {id:'gui',t:'Sílabas y guion',d:'Separa en sílabas y parte las palabras al final del renglón.',bg:'#a7c4ff',icon:lgIcon('cami-','seta','#1d4fd6'),g:'l_gui'},
+ {id:'cam',t:'Campo semántico',d:'Busca el intruso y adivina el campo.',bg:'#f2b8d2',icon:lgIcon('fresa, uva','¿pera?','#c02b62'),g:'l_cam'},
+ {id:'ac',t:'Agudas, llanas y esdrújulas',d:'Encuentra la sílaba tónica y decide si lleva tilde.',bg:'#ffb19e',icon:lgIcon('ca-fé','pá-ja-ro','#c0372d'),g:'l_ac'},
+ {id:'clock',t:'Repaso rápido',d:'Preguntas de todos los temas durante 60 segundos.',bg:'#a0e7e5',icon:ICONS.clock,g:'l_reloj'},
+ {id:'prog',t:'Mi progreso',d:'Mira qué temas dominas.',bg:'#c9b6ff',icon:ICONS.progress}];
+function lgHome(){show('lengua');$('#lgModes').innerHTML=LGMODES.map(m=>`<button class="mode" data-m="${m.id}" style="background:${m.bg}">${m.icon}<div><h3>${m.t}</h3><p>${m.d}</p>${m.g?recLineG(m.g):''}</div></button>`).join('');
+ $$('#lgModes [data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='learn')lgLearn();else if(m==='clock')lgkStart();else if(m==='prog')lgProg();else lgPlay(m)})}
+
+/* ---------- juego de cada tema ---------- */
+const LGT={sus:['Sustantivos y adjetivos','l_sus','¡Gramática perfecta!'],dim:['Diminutivos y aumentativos','l_dim','¡Todas bien!'],g:['ga, gue, gui, güe, güi','l_g','¡Ortografía perfecta!'],gui:['Sílabas y guion','l_gui','¡Todas bien!'],cam:['Campo semántico','l_cam','¡Todas bien!'],ac:['Agudas, llanas y esdrújulas','l_ac','¡Todas bien!']};
+function lgPlay(m){show('lplay');$('#lpTitle').textContent=LGT[m][0];
+ qGame({pre:'lp',n:10,rec:lgRec,gen:()=>LGGEN[m](),end:S=>{const f=S.ok/S.n,st=f>=.9?3:f>=.7?2:f>=.4?1:0;endGame(f===1?LGT[m][2]:'¡Fin!',`${S.ok} de ${S.n} a la primera`,st,()=>lgPlay(m),gScore(LGT[m][1],S.ok,S.n,S.t0),lgHome,'lengua')}})}
+
+/* ---------- aprende ---------- */
+let lgTab='sus';
+const LGLEARN={
+ sus:['Sustantivo y adjetivo',`<p class="lead">El <b>sustantivo</b> nombra personas, animales, cosas, lugares o sentimientos: <i>niña, perro, mesa, Madrid, alegría</i>.</p>
+  <div class="lgrid"><div><b>Común</b>: cualquiera de su clase. <i>ciudad, río</i></div><div><b>Propio</b>: uno concreto, con mayúscula. <i>Sevilla, Ebro</i></div>
+  <div><b>Individual</b>: un solo ser en singular. <i>oveja, árbol</i></div><div><b>Colectivo</b>: un conjunto, aunque esté en singular. <i>rebaño, bosque</i></div>
+  <div><b>Animado</b>: personas y animales. <i>médico, gato</i></div><div><b>Inanimado</b>: cosas y lugares. <i>lápiz, montaña</i></div></div>
+  <p class="lead">El <b>adjetivo</b> acompaña al sustantivo y dice cómo es: <i>el perro <b>negro</b>, una casa <b>grande</b></i>. Concuerda con él en género y número: <i>gato gord<b>o</b>, gatas gord<b>as</b></i>.</p>`],
+ dim:['Diminutivos y aumentativos',`<p class="lead">Se forman añadiendo una terminación (sufijo) a la palabra.</p>
+  <div class="lgrid"><div><b>Diminutivos</b>: tamaño pequeño o cariño.<br>-ito, -ita, -illo, -illa, -ico, -ica, -ín<br><i>casa → casita, libro → librillo</i></div><div><b>Aumentativos</b>: tamaño grande.<br>-ón, -ona, -azo, -aza, -ote, -ota<br><i>perro → perrazo, casa → casona</i></div></div>
+  <p class="lead"><b>¡Cuidado con las trampas!</b> <i>ratón, cartón, botón, martillo</i> terminan igual pero no son aumentativos ni diminutivos: son palabras por sí mismas.</p>`],
+ g:['ga, gue, gui, güe, güi',`<div class="lgrid"><div><b>ga, go, gu</b><br><i>gato, gorro, gusano</i></div><div><b>gue, gui</b>: la u no suena<br><i>guerra, guitarra</i></div><div><b>güe, güi</b>: la u sí suena y lleva diéresis (¨)<br><i>pingüino, cigüeña</i></div><div><b>ge, gi</b> suenan como «je, ji»<br><i>gente, girasol</i></div></div>`],
+ gui:['El guion al final del renglón',`<p class="lead">Cuando una palabra no cabe al final del renglón, se parte con un guion (-).</p>
+  <div class="lgrid"><div>Se parte <b>entre sílabas</b>.<br><i>cami-<br>seta</i> ✓</div><div><b>No</b> se deja una vocal sola.<br><i>a-<br>migo</i> ✗ → <i>ami-<br>go</i> ✓</div><div><b>ch, ll, rr</b> no se separan.<br><i>per-<br>ro</i> ✗ → <i>pe-<br>rro</i> ✓</div><div>Para contar sílabas, da una palmada por golpe de voz.<br><i>ma-ri-po-sa</i> (4)</div></div>`],
+ cam:['Campo semántico',`<p class="lead">Un <b>campo semántico</b> es un grupo de palabras que tienen que ver con el mismo tema.</p>
+  <div class="lgrid"><div><b>Frutas</b><br><i>manzana, pera, fresa, uva</i></div><div><b>Colegio</b><br><i>pizarra, lápiz, recreo, goma</i></div><div><b>Playa</b><br><i>ola, arena, toalla, concha</i></div><div><b>Deportes</b><br><i>fútbol, tenis, natación</i></div></div>`],
+ ac:['Agudas, llanas y esdrújulas',`<p class="lead">La <b>sílaba tónica</b> es la que suena más fuerte. Según dónde esté:</p>
+  <div class="lgrid"><div><b>Aguda</b>: la última.<br><i>ca-<b>fé</b>, ra-<b>tón</b>, re-<b>loj</b></i><br>Tilde si termina en <b>n, s o vocal</b>.</div><div><b>Llana</b>: la penúltima.<br><i><b>ár</b>-bol, <b>ca</b>-sa, <b>lá</b>-piz</i><br>Tilde si <b>no</b> termina en n, s o vocal.</div><div><b>Esdrújula</b>: la antepenúltima.<br><i><b>pá</b>-ja-ro, <b>mú</b>-si-ca</i><br>Llevan tilde <b>siempre</b>.</div></div>`]};
+function lgLearn(){show('llearn');$('#llTabs').innerHTML=Object.entries(LGLEARN).map(([k,v])=>`<button class="${lgTab===k?'on':''}" data-t="${k}">${v[0]}</button>`).join('');
+ $$('#llTabs button').forEach(b=>b.onclick=()=>{lgTab=b.dataset.t;lgLearn()});$('#llBody').innerHTML=LGLEARN[lgTab][1]}
+
+/* ---------- repaso rápido ---------- */
+const LGK={};
+function lgkStart(){show('lclock');Object.assign(LGK,{t:G,score:0,combo:0,ok:0,dur:60,run:false});$('#lkScore').textContent=0;$('#lkSec').textContent=60;$('#lkBar').style.width='100%';$('#lkQ').innerHTML='';$('#lkA').innerHTML='';$('#lkFb').textContent='';
+ countdown($('#lkCd'),()=>{LGK.t0=performance.now();LGK.end=LGK.t0+LGK.dur*1000;LGK.run=true;raf=requestAnimationFrame(lgkTick);lgkNext()})}
+function lgkTick(now){if(LGK.t!==G||!LGK.run)return;const left=Math.max(0,(LGK.end-now)/1000);$('#lkSec').textContent=Math.ceil(left);$('#lkBar').style.width=(left/LGK.dur*100)+'%';if(left<=0){LGK.run=false;$$('#lkA button').forEach(b=>b.disabled=true);const s=LGK.score,st=s>=18?3:s>=10?2:s>=4?1:0;return endGame('¡Tiempo!',`${s} puntos · ${LGK.ok} aciertos`,st,lgkStart,gScore('l_reloj',s,0,LGK.t0),lgHome,'lengua')}raf=requestAnimationFrame(lgkTick)}
+function lgkNext(){if(LGK.t!==G||!LGK.run)return;let q;do{q=LGGEN[lgPick(Object.keys(LGGEN))]()}while(q.kind==='text');$('#lkQ').innerHTML=q.html;$('#lkFb').textContent='';
+ const done=(v,b)=>{if(!LGK.run)return;const r=q.check(v),fb=$('#lkFb');lgRec(q.skill,r.ok);
+  if(r.ok){LGK.combo++;LGK.ok++;LGK.score+=1+Math.min(2,Math.floor(LGK.combo/4));$('#lkScore').textContent=LGK.score;b&&b.classList.add('good');beep('ok');fb.className='fb good';fb.textContent=LGK.combo>=4?`¡Racha de ${LGK.combo}!`:'¡Bien!';setTimeout(lgkNext,450)}
+  else{LGK.combo=0;b&&b.classList.add('bad');beep('ko');if(q.kind==='yn')$$('#lkA .opt')[q.ans].classList.add('good');if(q.reveal)q.reveal($('#lkA'));fb.className='fb bad';fb.innerHTML=r.final||r.msg;setTimeout(lgkNext,1900)}};
+ if(q.kind==='yn')yesNo($('#lkA'),q.labels,(i,b)=>done(i,b));else q.ui($('#lkA'),(i,b)=>done(i,b))}
+
+/* ---------- progreso ---------- */
+function lgProg(){show('lprog');const p=cur();$('#lgTitle').textContent=p?`Lengua de ${p.name}: ${lgPctOf(lgst)}%`:'Mi progreso';
+ $('#lgList').innerHTML=LGSK.map(s=>{const x=lgst[s.k]||[0,0,0],pc=Math.min(x[2],5)*20;return `<div class="mrow" style="grid-template-columns:12em minmax(0,1fr) 5.5em"><span>${s.n}</span><div class="mbar"><div style="width:${pc}%;background:${x[2]>=5?'var(--green)':x[2]===0&&x[1]?'var(--red)':'var(--sun)'}"></div></div><span style="text-align:right;font-size:14px">${x[2]>=5?'¡Dominado!':`${Math.min(x[2],5)}/5 seguidas`}</span></div>`}).join('')+
+  `<p class="muted" style="margin:10px 0 0">Cada tema se domina con 5 aciertos seguidos a la primera. Un fallo vuelve a empezar la cuenta.</p>`}
+$('#lgReset').onclick=()=>modal('<h2>¿Borrar lengua?</h2><p>Se borra el progreso y las estrellas de este módulo para este jugador.</p>',[{t:'Sí, borrar',f:()=>{lgst={};LGS.set('stats',lgst);stars-=modStars(pid,'lengua');RAW.set('apr_p'+pid+'_stars_lengua',0);RAW.set('apr_p'+pid+'_stars',stars);$('#starN').textContent=stars;lgProg()}},{t:'Cancelar',c:'ghost'}]);
+
 /* ---------- récords por minijuego (de todos los jugadores de este dispositivo) ---------- */
 /* kind: hits = aciertos de N (y menos tiempo) · pts = puntos · fails = menos fallos · moves = menos intentos */
 const GAMES={
@@ -2186,6 +2382,7 @@ const GAMES={
  c_donde:{n:'¿Dónde está?',mod:'cuerpo',kind:'hits'},c_etiquetas:{n:'Pon las etiquetas',mod:'cuerpo',kind:'fails'},c_quees:{n:'¿Qué es?',mod:'cuerpo',kind:'hits'},c_sort:{n:'¿Hueso o músculo?',mod:'cuerpo',kind:'pts',sp:1},c_parejas:{n:'Parejas',mod:'cuerpo',kind:'moves'},
  e_donde:{n:'¿Dónde está?',mod:'europa',kind:'hits'},
  m_divmul:{n:'Divisores y múltiplos',mod:'mates',kind:'hits',lv:1},m_fact:{n:'Factoriza',mod:'mates',kind:'hits',lv:1},m_calc:{n:'Calcula MCD y mcm',mod:'mates',kind:'hits',lv:1},m_prob:{n:'Problemas',mod:'mates',kind:'hits',lv:1},m_reloj:{n:'Contrarreloj',mod:'mates',kind:'pts',lv:1},
+ l_sus:{n:'Sustantivos y adjetivos',mod:'lengua',kind:'hits'},l_dim:{n:'Diminutivos y aumentativos',mod:'lengua',kind:'hits'},l_g:{n:'ga, gue, güe…',mod:'lengua',kind:'hits'},l_gui:{n:'Sílabas y guion',mod:'lengua',kind:'hits'},l_cam:{n:'Campo semántico',mod:'lengua',kind:'hits'},l_ac:{n:'Agudas, llanas y esdrújulas',mod:'lengua',kind:'hits'},l_reloj:{n:'Repaso rápido',mod:'lengua',kind:'pts'},
  z_recta:{n:'Recta y orden',mod:'enteros',kind:'hits',lv:1},z_suma:{n:'Sumas y restas',mod:'enteros',kind:'hits',lv:1},z_mul:{n:'Multiplica y divide',mod:'enteros',kind:'hits',lv:1},z_comb:{n:'Operaciones combinadas',mod:'enteros',kind:'hits',lv:1},z_prob:{n:'Problemas',mod:'enteros',kind:'hits',lv:1},z_reloj:{n:'Contrarreloj',mod:'enteros',kind:'pts',lv:1},
  s_donde:{n:'¿Dónde está? (comunidades)',mod:'espana',kind:'hits'},s_dondep:{n:'¿Dónde está? (provincias)',mod:'espana',kind:'hits'},s_coloca:{n:'Coloca las comunidades',mod:'espana',kind:'fails'},s_colocap:{n:'Coloca las 52 provincias',mod:'espana',kind:'fails'},s_quees:{n:'¿De qué comunidad es?',mod:'espana',kind:'hits'},s_parejas2:{n:'Parejas provincia-comunidad',mod:'espana',kind:'moves'},e_coloca:{n:'Coloca los países',mod:'europa',kind:'fails'},e_capitales:{n:'Capitales',mod:'europa',kind:'hits'},e_escribe:{n:'Escríbelo',mod:'europa',kind:'hits'},e_parejas:{n:'Parejas',mod:'europa',kind:'moves'}};
 const MODE2G={tablas:{rocket:'t_cohete',balloons:'t_globos',clock:'t_reloj',memory:'t_parejas'},europa:{where:'e_donde',place:'e_coloca',cap:'e_capitales',write:'e_escribe',mem:'e_parejas'},cuerpo:{where:'c_donde',place:'c_etiquetas',quiz:'c_quees',sort:'c_sort',mem:'c_parejas'}};
@@ -2223,7 +2420,9 @@ const MODULES=[
  {id:'mates',t:'Divisibilidad: MCD y mcm',d:'Divisores, múltiplos, factores primos, MCD, mcm y problemas. Escribiendo tú los resultados.',bg:'#d7b8ff',open:mHome,prog:()=>`Dominado: ${mPctOf(mtst)}%`,
   icon:mIcon('MCD','mcm','#6a1b9a').replace('viewBox="0 0 90 90"','viewBox="0 0 90 90" width="110" height="110"')},
  {id:'enteros',t:'Números enteros',d:'Positivos y negativos: recta, sumas y restas, regla de los signos, combinadas y problemas.',bg:'#7fe0cf',open:zHome,prog:()=>`Dominado: ${zPctOf(zst)}%`,
-  icon:zIcon('−3 + 5','= 2').replace('viewBox="0 0 90 90"','viewBox="0 0 90 90" width="110" height="110"')}];
+  icon:zIcon('−3 + 5','= 2').replace('viewBox="0 0 90 90"','viewBox="0 0 90 90" width="110" height="110"')},
+ {id:'lengua',t:'Lengua',d:'Sustantivos y adjetivos, diminutivos, g/gu/gü, el guion, campo semántico y agudas, llanas y esdrújulas.',bg:'#f6a5c4',open:lgHome,prog:()=>`Dominado: ${lgPctOf(lgst)}%`,
+  icon:lgIcon('Aa','ñ ü á').replace('viewBox="0 0 90 90"','viewBox="0 0 90 90" width="110" height="110"')}];
 function portal(){show('portal');const p=cur();$('#hello').textContent=p?`¡Hola, ${p.name}!`:'¡Hola!';
  $('#mods').innerHTML=MODULES.map((m,i)=>`<button class="mod" data-i="${i}" style="background:${m.bg}">${m.icon}<div><h3>${m.t}</h3><p>${m.d}</p><div class="prog">${m.prog?esc(m.prog()):''}</div></div></button>`).join('')+
   `<div class="mod soon"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="44" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="10 9"/><path d="M55 36v38M36 55h38" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg><div><h3>Más módulos</h3><p>Aquí irán apareciendo nuevos temas para practicar.</p></div></div>`;
@@ -2257,6 +2456,7 @@ $$('[data-body]').forEach(b=>b.onclick=bHome);
 $$('[data-es]').forEach(b=>b.onclick=sHome);
 $$('[data-mates]').forEach(b=>b.onclick=mHome);
 $$('[data-ent]').forEach(b=>b.onclick=zHome);
+$$('[data-lengua]').forEach(b=>b.onclick=lgHome);
 $$('[data-portal]').forEach(b=>b.onclick=portal);
 if(pid){loadProfile();portal()}else{drawWho();portal();editProfile(null)}
 }
